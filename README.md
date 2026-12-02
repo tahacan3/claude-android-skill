@@ -1,12 +1,47 @@
 # claude-android-skill
 
-A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill for building, testing and shipping native Android
-apps with Kotlin and Jetpack Compose.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/tahacan3/claude-android-skill)](https://github.com/tahacan3/claude-android-skill/releases)
+
+**Teach Claude Code to build, test and ship native Android apps** with Kotlin and Jetpack Compose, from an empty
+folder to a Google Play release, without wiping your phone along the way.
 
 It is distilled from building a real app end to end: a habit and health tracker with exact-alarm reminders,
 notification actions, Glance widgets, Google sign-in, offline-first Firestore sync, Play Billing subscriptions, a
 serverless backend for an LLM feature, R8 release builds and Play Store preparation. Most rules come with the bug
 that taught them.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add tahacan3/claude-android-skill
+/plugin install android@claude-android-skill
+```
+
+Or clone it into your skills directory, where Claude Code loads it as a local plugin:
+
+```bash
+git clone https://github.com/tahacan3/claude-android-skill ~/.claude/skills/claude-android-skill
+```
+
+Claude uses it automatically when a task involves an Android app; you can also call the skill by name.
+
+## Why
+
+Things that went wrong without these rules, and that the skill now catches:
+
+- **Google sign-in worked in debug and failed only in release.** R8's resource shrinking deleted a string that was
+  looked up by name. Nothing crashed; it only logged an error.
+- **Background work silently never ran** in the release build, because R8 removed a constructor WorkManager creates
+  by reflection.
+- **A reminder never came back after the user granted notifications**: it had been recorded as "sent" while the
+  permission was off.
+- **Sync never uploaded old rows**, because `0` was used for "never synced" and `0 == 0` looked like "already
+  uploaded".
+- **Installing over a different signature** tempts an agent to uninstall first, which deletes the user's data. The
+  skill forbids destructive adb commands on a real phone and makes every adb call name its device.
 
 ## What it covers
 
@@ -22,36 +57,26 @@ that taught them.
 - A backend for paid APIs: token verification, server-side entitlement checks, atomic rate limits
 - Play Billing subscriptions, trials and server verification
 - Unit tests with Robolectric, Compose UI tests, instrumented tests, coroutine test pitfalls, lint
-- CI with GitHub Actions (a ready workflow in `templates/`)
+- CI with GitHub Actions (a ready workflow in `skills/android/templates/`)
 - Performance and stability: startup, Baseline Profiles, jank, ANRs, LeakCanary, Crashlytics
 - R8 and resource shrinking failures and keep rules, local release signing, small debug APKs
 - Emulator and phone testing over adb: UI driving by text, screenshots, logcat scans, app data backup, time travel
 - Google Play launch checklist, security scanners, backup rules, privacy texts
 - Windows and Git Bash pitfalls
 
-## Install
-
-Copy the folder into your Claude Code skills directory:
-
-```bash
-git clone https://github.com/tahacan3/claude-android-skill ~/.claude/skills/android
-```
-
-or into a project's `.claude/skills/` to scope it to that project. Claude Code loads it when a task matches the
-description in `SKILL.md`; you can also invoke it by name with `/android`. Keep the folder name `android` so it
-matches the skill's `name`.
-
 ## Layout
 
 ```
-SKILL.md                     entry point: when to use, hard safety rules, workflows, index
-references/*.md              one topic per file, loaded only when needed
-scripts/find_sdk.sh          locate SDK, adb, emulator, build-tools, JDK (prints exports)
-scripts/sign_with_debug_key.sh   zipalign + sign an unsigned release APK with the debug keystore
-scripts/ui_drive.py          tap/wait by visible text, screenshots, logcat crash scan
-scripts/app_data.sh          back up / restore a debuggable app's data on an emulator
-scripts/test_report.py       totals for JUnit XML results and lint reports
-templates/android-ci.yml     GitHub Actions workflow: unit tests, lint, debug build
+.claude-plugin/              plugin and marketplace manifests
+skills/android/
+  SKILL.md                   entry point: when to use, hard safety rules, workflows, index
+  references/*.md            one topic per file, loaded only when needed
+  scripts/find_sdk.sh        locate SDK, adb, emulator, build-tools, JDK (prints exports)
+  scripts/sign_with_debug_key.sh   zipalign + sign an unsigned release APK with the debug keystore
+  scripts/ui_drive.py        tap/wait by visible text, screenshots, logcat crash scan
+  scripts/app_data.sh        back up / restore a debuggable app's data on an emulator
+  scripts/test_report.py     totals for JUnit XML results and lint reports
+  templates/android-ci.yml   GitHub Actions workflow: unit tests, lint, debug build
 ```
 
 Requirements for the scripts: bash (Git Bash on Windows), Python 3.8+, the Android SDK (platform-tools, emulator,
