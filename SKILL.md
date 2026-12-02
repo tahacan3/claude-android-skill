@@ -1,5 +1,5 @@
 ---
-name: android-app-development
+name: android
 description: End-to-end playbook for building, testing and shipping a native Android app with Kotlin and Jetpack Compose - project setup, architecture, Room, DataStore, networking, runtime permissions, notifications and exact alarms, Glance widgets, Google sign-in, Firebase sync, Play Billing subscriptions, a serverless backend for paid APIs, unit, Compose UI and device testing, CI, performance and crash reporting, R8 release builds, safe installs on a real phone, and Google Play launch requirements. Use when creating or changing an Android app, adding a feature that touches Android APIs, building or verifying a release, driving an emulator or phone over adb, or preparing a Play Store submission. Includes scripts for signing a release APK with the debug key, driving the UI by visible text, scanning logcat for crashes, and backing up app data on an emulator.
 ---
 

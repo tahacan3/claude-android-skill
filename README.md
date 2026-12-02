@@ -1,4 +1,4 @@
-# android-app-development
+# claude-android-skill
 
 A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill for building, testing and shipping native Android
 apps with Kotlin and Jetpack Compose.
@@ -34,11 +34,12 @@ that taught them.
 Copy the folder into your Claude Code skills directory:
 
 ```bash
-git clone <this-repo> ~/.claude/skills/android-app-development
+git clone https://github.com/tahacan3/claude-android-skill ~/.claude/skills/android
 ```
 
 or into a project's `.claude/skills/` to scope it to that project. Claude Code loads it when a task matches the
-description in `SKILL.md`; you can also invoke it by name.
+description in `SKILL.md`; you can also invoke it by name with `/android`. Keep the folder name `android` so it
+matches the skill's `name`.
 
 ## Layout
 
