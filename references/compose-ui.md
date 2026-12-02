@@ -48,6 +48,34 @@ text.
 - Status bar icon colors must follow the theme.
 - Targeting Android 15 (API 35) or later makes edge-to-edge the default; pad content with window insets.
 
+## Large screens: tablets, foldables, landscape
+
+Android 16 ignores orientation and resizability restrictions on large screens for apps that target it, so a
+phone-only portrait layout will be stretched across a tablet anyway. Design for width, not for device type.
+
+- Decide layout from the **window size class**, never from the device or the orientation: a phone in landscape, a
+  tablet in split screen and an unfolded foldable can all have the same width.
+
+  ```kotlin
+  val widthClass = currentWindowAdaptiveInfo().windowSizeClass   // androidx.compose.material3.adaptive
+  val expanded = widthClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)  // 840 dp
+  ```
+
+  Compact (< 600 dp): one pane, bottom navigation. Medium (600-840 dp): navigation rail. Expanded (>= 840 dp): list
+  and detail side by side.
+- `NavigationSuiteScaffold` switches between bottom bar, rail and drawer by window size;
+  `ListDetailPaneScaffold` shows one or two panes and handles back between them.
+- Cap reading width: a text column or a form wider than about 600-700 dp is hard to read. Center it with
+  `Modifier.widthIn(max = 640.dp)` instead of stretching.
+- Do not lock orientation (`screenOrientation`) in the manifest: it is ignored on large screens for new target SDKs
+  and breaks foldables. Handle configuration changes by keeping state in ViewModels and `rememberSaveable`.
+- Foldables: avoid putting a button or text across the hinge in a half-opened (tabletop) posture; `WindowInfoTracker`
+  reports the fold's position.
+- Keyboard and mouse users on tablets and Chromebooks: every action reachable by Tab and Enter, visible focus, and
+  hover states for clickable items.
+- Test on the emulator's resizable or tablet and foldable profiles, and in split screen: rotate, fold and unfold,
+  and check that no state is lost. Add a tablet width to the screenshot check below.
+
 ## Accessibility and legibility
 
 - Contrast at least 4.5:1 for body text, measured against the real background (including gradients and glows), in both
@@ -79,5 +107,6 @@ text.
 
 ## Check on screen, not only in code
 
-For every UI change: light and dark, each language, 360 dp and 320 dp widths, the largest font scale you support,
+For every UI change: light and dark, each language, 360 dp and 320 dp widths (and a tablet width if large screens
+are supported), the largest font scale you support,
 and an empty, a typical and a very full data set. Take screenshots and look at them (`device-testing.md`).

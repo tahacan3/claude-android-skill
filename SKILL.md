@@ -1,6 +1,6 @@
 ---
 name: android-app-development
-description: End-to-end playbook for building, testing and shipping a native Android app with Kotlin and Jetpack Compose - project setup, architecture, Room, DataStore, networking, notifications and exact alarms, Glance widgets, Google sign-in, Firebase sync, Play Billing subscriptions, a serverless backend for paid APIs, unit, Compose UI and device testing, CI, R8 release builds, safe installs on a real phone, and Google Play launch requirements. Use when creating or changing an Android app, adding a feature that touches Android APIs, building or verifying a release, driving an emulator or phone over adb, or preparing a Play Store submission. Includes scripts for signing a release APK with the debug key, driving the UI by visible text, scanning logcat for crashes, and backing up app data on an emulator.
+description: End-to-end playbook for building, testing and shipping a native Android app with Kotlin and Jetpack Compose - project setup, architecture, Room, DataStore, networking, runtime permissions, notifications and exact alarms, Glance widgets, Google sign-in, Firebase sync, Play Billing subscriptions, a serverless backend for paid APIs, unit, Compose UI and device testing, CI, performance and crash reporting, R8 release builds, safe installs on a real phone, and Google Play launch requirements. Use when creating or changing an Android app, adding a feature that touches Android APIs, building or verifying a release, driving an emulator or phone over adb, or preparing a Play Store submission. Includes scripts for signing a release APK with the debug key, driving the UI by visible text, scanning logcat for crashes, and backing up app data on an emulator.
 ---
 
 # Android app development
@@ -20,14 +20,16 @@ releases before pinning.
 | Topic | Reference |
 | --- | --- |
 | New project, Gradle, version catalog, build types, local secrets | [references/project-setup.md](references/project-setup.md) |
-| Layers, manual DI, Room, migrations, DataStore settings, Flows, coroutines | [references/architecture-and-data.md](references/architecture-and-data.md) |
+| Layers, manual DI or Hilt, Room, migrations, DataStore settings, Flows, coroutines | [references/architecture-and-data.md](references/architecture-and-data.md) |
 | HTTP APIs: Retrofit or Ktor, OkHttp, errors, offline first, auth headers, MockWebServer | [references/networking.md](references/networking.md) |
-| Compose screens, navigation, strings, plurals, locales, themes, accessibility, motion | [references/compose-ui.md](references/compose-ui.md) |
+| Compose screens, navigation, strings, plurals, locales, themes, tablets and foldables, accessibility, motion | [references/compose-ui.md](references/compose-ui.md) |
+| Camera, location, media and other runtime permissions; avoiding them | [references/permissions.md](references/permissions.md) |
 | Notifications, exact alarms, receivers, boot, WorkManager, FCM | [references/notifications-and-alarms.md](references/notifications-and-alarms.md) |
 | Home screen widgets with Glance | [references/widgets.md](references/widgets.md) |
 | Google sign-in, Firebase Auth, Firestore sync, account deletion, backend for paid APIs | [references/auth-sync-and-backend.md](references/auth-sync-and-backend.md) |
 | Play Billing subscriptions, trials, server verification | [references/billing-and-subscriptions.md](references/billing-and-subscriptions.md) |
 | Unit tests, Robolectric, Compose UI tests, instrumented tests, coroutine tests, lint | [references/testing.md](references/testing.md) |
+| Startup, Baseline Profiles, jank, ANRs, memory leaks, Crashlytics | [references/performance-and-stability.md](references/performance-and-stability.md) |
 | R8, resource shrinking, keep rules, signing, APK size | [references/release-build-and-r8.md](references/release-build-and-r8.md) |
 | Emulator and phone over adb, UI driving, screenshots, logcat, app data, dates | [references/device-testing.md](references/device-testing.md) |
 | GitHub Actions: tests, lint and build on every push; emulator tests in CI | [references/ci.md](references/ci.md) |

@@ -33,6 +33,35 @@ class MyApp : Application() {
 val Context.container get() = (applicationContext as MyApp).container
 ```
 
+### When to move to Hilt
+
+The manual container stops paying off when the graph grows: many ViewModels with constructor parameters (each needs
+a hand-written factory), several feature modules, or a team that already knows Hilt. Signs it is time: factories
+copied between screens, tests that build half the container by hand, objects created twice by accident.
+
+```kotlin
+@HiltAndroidApp class MyApp : Application()
+
+@Module @InstallIn(SingletonComponent::class)
+object DataModule {
+    @Provides @Singleton fun database(@ApplicationContext c: Context) = AppDatabase.create(c)
+    @Provides @Singleton fun repository(db: AppDatabase, @AppScope scope: CoroutineScope) = Repository(db, scope = scope)
+}
+
+@HiltViewModel
+class TodayViewModel @Inject constructor(private val repo: Repository) : ViewModel()
+
+// In a composable: val vm: TodayViewModel = hiltViewModel()
+```
+
+- Hilt runs annotation processing through KSP (`com.google.dagger.hilt.android` plugin plus `ksp(hilt-compiler)`);
+  it adds build time, and errors point at generated code. Koin is a runtime alternative without code generation:
+  simpler errors, but a missing binding fails at run time instead of at compile time.
+- `@AndroidEntryPoint` is needed on every activity, fragment, service and receiver that injects; widgets and workers
+  need `@HiltWorker` with `HiltWorkerFactory` or an `EntryPoint`.
+- Migrate one layer at a time: let Hilt provide the objects the container already builds, then delete the container.
+  Keep the rules in `domain/` free of DI annotations; they stay plain functions either way.
+
 ## One Repository
 
 All reads and writes go through one class. It owns transactions, so a write and its side effects (for example

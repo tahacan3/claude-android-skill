@@ -11,10 +11,11 @@ that taught them.
 ## What it covers
 
 - Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints
-- Architecture: pure Kotlin rules, one repository, a manual DI container, Room and tested migrations, DataStore
+- Architecture: pure Kotlin rules, one repository, a manual DI container (and when to move to Hilt), Room and tested migrations, DataStore
   settings, shared Flows
 - Networking: Retrofit or Ktor with OkHttp and kotlinx.serialization, errors as values, offline first, MockWebServer
-- Compose UI: localization and plurals, locale-aware text, transitions, themes, contrast, motion
+- Compose UI: localization and plurals, locale-aware text, transitions, themes, tablets and foldables, contrast, motion
+- Runtime permissions: when to avoid them, the rationale and settings flow, location, foreground service types
 - Notifications, exact alarms under Doze, boot rescheduling, notification actions and inline replies, FCM
 - Glance widgets
 - Google sign-in with Credential Manager, Firestore sync that survives offline devices, account deletion
@@ -22,6 +23,7 @@ that taught them.
 - Play Billing subscriptions, trials and server verification
 - Unit tests with Robolectric, Compose UI tests, instrumented tests, coroutine test pitfalls, lint
 - CI with GitHub Actions (a ready workflow in `templates/`)
+- Performance and stability: startup, Baseline Profiles, jank, ANRs, LeakCanary, Crashlytics
 - R8 and resource shrinking failures and keep rules, local release signing, small debug APKs
 - Emulator and phone testing over adb: UI driving by text, screenshots, logcat scans, app data backup, time travel
 - Google Play launch checklist, security scanners, backup rules, privacy texts
