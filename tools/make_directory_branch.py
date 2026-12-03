@@ -86,7 +86,8 @@ def main():
                 " from an empty\nfolder to a Google Play release, without wiping your phone along the way.\n\n"
                 "This edition holds the skill and its references. The full edition on GitHub adds helper scripts,"
                 " a hook that\nrefuses destructive adb commands on a real phone, and a release-verifier agent:"
-                f" {REPO}\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
+                f" {REPO}\n\n## Install\n\nIn Claude Code, install it from the plugin directory, or the full edition"
+                " with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
 
         git("add", "-A", cwd=work)
         git("commit", "-q", "-m", f"Directory edition of {head}", cwd=work)
