@@ -1,140 +1,22 @@
-# claude-android-skill
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/tahacan3/claude-android-skill)](https://github.com/tahacan3/claude-android-skill/releases)
-[![Check](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml/badge.svg)](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml)
+# claude-android-skill (plugin directory edition)
 
 **Teach Claude Code to build, test and ship native Android apps** with Kotlin and Jetpack Compose, from an empty
 folder to a Google Play release, without wiping your phone along the way.
 
-It is distilled from building a real app end to end: a habit and health tracker with exact-alarm reminders,
-notification actions, Glance widgets, Google sign-in, offline-first Firestore sync, Play Billing subscriptions, a
-serverless backend for an LLM feature, R8 release builds and Play Store preparation. Most rules come with the bug
-that taught them.
-
-![Installing the plugin in Claude Code](assets/demo.gif)
+This edition holds the skill and its references. The full edition on GitHub adds helper scripts, a hook that
+refuses destructive adb commands on a real phone, and a release-verifier agent: https://github.com/tahacan3/claude-android-skill
 
 ## Install
 
-In Claude Code:
+In Claude Code, install it from the plugin directory, or the full edition with:
 
 ```
-/plugin marketplace add tahacan3/claude-android-skill
-/plugin install android@claude-android-skill
+/plugin install android --marketplace tahacan3/claude-android-skill
 ```
 
-Or clone it into your skills directory, where Claude Code loads it as a local plugin:
+{why}
 
-```bash
-git clone https://github.com/tahacan3/claude-android-skill ~/.claude/skills/claude-android-skill
-```
-
-Claude uses it automatically when a task involves an Android app; you can also call the skill by name.
-
-## Why
-
-Things that went wrong without these rules, and that the skill now catches:
-
-- **Google sign-in worked in debug and failed only in release.** R8's resource shrinking deleted a string that was
-  looked up by name. Nothing crashed; it only logged an error.
-- **Background work silently never ran** in the release build, because R8 removed a constructor WorkManager creates
-  by reflection.
-- **A reminder never came back after the user granted notifications**: it had been recorded as "sent" while the
-  permission was off.
-- **Sync never uploaded old rows**, because `0` was used for "never synced" and `0 == 0` looked like "already
-  uploaded".
-- **Installing over a different signature** tempts an agent to uninstall first, which deletes the user's data. The
-  skill forbids destructive adb commands on a real phone and makes every adb call name its device.
-
-## Does it help?
-
-`evals/` holds six tasks run with `claude plugin eval`, each with and without the plugin, three times, graded by an
-LLM judge against written criteria. Run on 2026-12-03 with Claude Sonnet:
-
-| Task | With the plugin | Without |
-| --- | --- | --- |
-| Run instrumented tests with a phone and an emulator connected | 3/3 | 0/3 |
-| Install a release build over a debug build on your phone | 3/3 | 0/3 |
-| Old Room rows never sync | 3/3 | 0/3 |
-| Exact daily reminders on Android 14+ for a Play Store app | 3/3 | 2/3 |
-| Sign-in works only in debug (R8 resource shrinking) | 3/3 | 3/3 |
-| Plain Python question (the skill should stay out) | 3/3, not loaded | 3/3 |
-
-With the 1.4.0 description, Claude loaded the skill in all 15 Android runs (5 of 15 with the earlier description) and
-still left it alone for the Python question.
-
-Without the plugin, answers suggested `adb uninstall` on the user's phone to fix a signature mismatch and a plain
-`connectedAndroidTest` that would wipe the app's data on the connected phone. Small sample, one model; run
-`claude plugin eval .` to reproduce.
-
-## What it covers
-
-- Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints
-- Architecture: pure Kotlin rules, one repository, a manual DI container (and when to move to Hilt), Room and tested migrations, DataStore
-  settings, shared Flows
-- Networking: Retrofit or Ktor with OkHttp and kotlinx.serialization, errors as values, offline first, MockWebServer
-- Compose UI: localization and plurals, locale-aware text, transitions, themes, tablets and foldables, contrast, motion
-- Runtime permissions: when to avoid them, the rationale and settings flow, location, foreground service types
-- Notifications, exact alarms under Doze, boot rescheduling, notification actions and inline replies, FCM
-- Glance widgets
-- Google sign-in with Credential Manager, Firestore sync that survives offline devices, account deletion
-- A backend for paid APIs: token verification, server-side entitlement checks, atomic rate limits
-- Play Billing subscriptions, trials and server verification
-- Unit tests with Robolectric, Compose UI tests, instrumented tests, coroutine test pitfalls, lint
-- CI with GitHub Actions (a ready workflow in `skills/android/templates/`)
-- Performance and stability: startup, Baseline Profiles, jank, ANRs, LeakCanary, Crashlytics
-- R8 and resource shrinking failures and keep rules, local release signing, small debug APKs
-- A `release-verifier` agent that checks a release build on an emulator and returns a short report
-- Emulator and phone testing over adb: UI driving by text, screenshots, logcat scans, app data backup, time travel
-- Google Play launch checklist, security scanners, backup rules, privacy texts
-- Windows and Git Bash pitfalls
-
-## Layout
-
-```
-.claude-plugin/              plugin and marketplace manifests
-hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
-agents/release-verifier.md   agent that builds, installs and walks a release build on an emulator and reports
-tests/                       hook tests and repository checks (run in CI)
-assets/demo.gif              the animation at the top of this page
-skills/android/
-  SKILL.md                   entry point: when to use, hard safety rules, workflows, index
-  references/*.md            one topic per file, loaded only when needed
-  scripts/find_sdk.sh        locate SDK, adb, emulator, build-tools, JDK (prints exports)
-  scripts/sign_with_debug_key.sh   zipalign + sign an unsigned release APK with the debug keystore
-  scripts/ui_drive.py        tap/wait by visible text, screenshots, logcat crash scan
-  scripts/app_data.sh        back up / restore a debuggable app's data on an emulator
-  scripts/test_report.py     totals for JUnit XML results and lint reports
-  templates/android-ci.yml   GitHub Actions workflow: unit tests, lint, debug build
-```
-
-Requirements for the scripts: bash (Git Bash on Windows), Python 3.8+, the Android SDK (platform-tools, emulator,
-build-tools) and a JDK (Android Studio's bundled `jbr` works).
-
-## Safety
-
-The skill tells Claude to address every adb command to an explicit device serial, never to uninstall or clear data
-on a real phone, to test every build on an emulator first, and to ask before installs, deploys, store uploads and paid
-API calls. `app_data.sh restore` refuses non-emulator serials.
-
-Installed as a plugin, it also adds a `PreToolUse` hook (`hooks/adb_guard.py`) that enforces this before a command
-runs:
-
-- refuses adb commands that act on a device without naming one
-- refuses `uninstall`, `pm clear`, `rm`, `settings put` and similar on anything that is not an emulator
-- asks you before an install on a real phone, and refuses one without `-r` (which would lose your data)
-- refuses Gradle's `connected*AndroidTest` and `uninstall*` tasks while a phone is connected, unless
-  `ANDROID_SERIAL` points at an emulator (they uninstall the app from every device when they finish)
-
-The hook reads the command text, so it can miss a command assembled at run time. It needs Python 3; without it,
-the hook does nothing.
-
-## Status
-
-Written in December 2026. Library versions in the examples are from that time; Play policies change often, so the
-launch checklist names what to check rather than promising current rules. The scripts were developed on Windows with
-Git Bash; macOS and Linux paths are handled but less tested. Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), and
-[CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+{covers}
 
 ## License
 

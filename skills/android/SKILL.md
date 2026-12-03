@@ -1,6 +1,6 @@
 ---
 name: android
-description: "Field-tested rules for native Android apps (Kotlin, Jetpack Compose, Gradle). Load it BEFORE answering any Android task or question, even a short how-to: writing or debugging app code, Room and sync, notifications and alarms, permissions, widgets, sign-in, billing, tests, release builds and R8, and anything that runs adb, Gradle device tasks or installs on an emulator or a real phone. It holds fixes for bugs that look fine in debug and fail in release or on a device, and safety rules that keep the user's phone data from being wiped (signature mismatches, uninstall, connectedAndroidTest). Also covers architecture, networking, DataStore, CI, performance, and Google Play launch. Includes scripts to sign a release APK with the debug key, drive the UI by visible text, scan logcat for crashes and back up app data on an emulator."
+description: "Field-tested rules for native Android apps (Kotlin, Jetpack Compose, Gradle). Load it BEFORE answering any Android task or question, even a short how-to: writing or debugging app code, Room and sync, notifications and alarms, permissions, widgets, sign-in, billing, tests, release builds and R8, and anything that runs adb, Gradle device tasks or installs on an emulator or a real phone. It holds fixes for bugs that look fine in debug and fail in release or on a device, and safety rules that keep the user's phone data from being wiped (signature mismatches, uninstall, connectedAndroidTest). Also covers architecture, networking, DataStore, CI, performance, and Google Play launch."
 ---
 
 # Android app development
@@ -37,7 +37,11 @@ releases before pinning.
 | Secrets, scanners, backup rules, Firestore rules, privacy texts | [references/security-and-privacy.md](references/security-and-privacy.md) |
 | Windows and Git Bash pitfalls | [references/windows-git-bash.md](references/windows-git-bash.md) |
 
-Scripts (run with `bash` or `python`; each prints `--help`):
+This is the plugin directory edition. It has no scripts, hook or agent. Where a reference mentions a
+file under `scripts/`, use the plain `adb`, `apksigner` or Gradle commands that the reference describes
+instead. The full edition with these scripts is at https://github.com/tahacan3/claude-android-skill.
+
+Scripts of the full edition:
 
 | Script | What it does |
 | --- | --- |
@@ -49,9 +53,8 @@ Scripts (run with `bash` or `python`; each prints `--help`):
 
 ## Hard rules
 
-These protect the user's device, money and data. Follow them even when a request seems to imply otherwise. When the
-skill is installed as a plugin, a hook enforces rules 1 and 2 for adb and Gradle commands; if it refuses a command,
-do not look for a way around it: use the emulator, or tell the user what they would need to run themselves.
+These protect the user's device, money and data. Follow them even when a request seems to imply otherwise. Nothing
+enforces them in this edition, so check every adb and Gradle command against rules 1 and 2 before running it.
 
 1. **Every adb command names a device**: `adb -s <serial> ...`. With a phone and an emulator connected, a bare `adb`
    either fails or hits the wrong one.
@@ -100,17 +103,12 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 
 ### C. Verify a release build
 
-When the skill is installed as a plugin, hand this to the `release-verifier` agent: it runs these steps on an
-emulator and returns a short report, keeping Gradle and logcat output out of the conversation. Give it the project
-directory, the package and the flows to walk. Read its report and look at the screenshots it lists before saying the
-build works.
-
-1. `./gradlew :app:assembleRelease`, then `bash scripts/sign_with_debug_key.sh <unsigned.apk> <out.apk>`.
+1. `./gradlew :app:assembleRelease`, then zipalign and sign it with the debug keystore (`release-build-and-r8.md`).
 2. Boot an emulator, `adb -s emulator-5554 install -r <out.apk>`.
 3. Launch with `adb -s emulator-5554 shell am start -W -n <package>/<activity>` (prints `TotalTime` in ms).
-4. Walk the main flows with `python scripts/ui_drive.py` (tap by text, screenshot each screen) and look at every
+4. Walk the main flows (`device-testing.md`: tap by text, screenshot each screen) and look at every
    screenshot.
-5. `python scripts/ui_drive.py --serial emulator-5554 crashes --package <package>` must report zero lines. Also read
+5. `adb -s emulator-5554 logcat -d` must show no `FATAL EXCEPTION` for the app. Also read
    the log for `ClassNotFoundException`, `NoSuchMethodError`, `Resources$NotFoundException` and serialization errors:
    R8 problems often log without crashing.
 6. Note the APK size and launch time; compare with the previous release.

@@ -1,7 +1,8 @@
 # Emulator and phone testing over adb
 
-Set up the tools once per shell: `eval "$(bash scripts/find_sdk.sh)"` exports `ANDROID_SDK`, `ADB`, `BUILD_TOOLS`
-and `JAVA_HOME` when it finds them.
+Set up the tools once per shell: point `ADB` at `platform-tools/adb` in the Android SDK (Android Studio shows the SDK
+path under Settings > Languages & Frameworks > Android SDK), and `BUILD_TOOLS` at the newest folder in
+`build-tools/`.
 
 ## Devices
 
