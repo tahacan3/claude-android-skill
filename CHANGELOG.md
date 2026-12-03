@@ -5,6 +5,8 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
 ### Added
 - `ui_drive.py type` types any text on an emulator, including Turkish letters, accents and emoji, through the
   clipboard (`scripts/clip/Clip.java`); real phones still get ASCII only.
@@ -33,6 +35,7 @@ First public release.
 - GitHub Actions template for Android apps.
 - Claude Code plugin and marketplace manifests.
 
-[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/tahacan3/claude-android-skill/releases/tag/v1.0.0
