@@ -5,6 +5,8 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-03
+
 ### Fixed
 - CI guidance from running the template on a real app: `gradlew` stored without the executable bit (exit code 126),
   an App Link host default that fails lint in CI, and saving the Firebase secret from PowerShell.
@@ -66,7 +68,8 @@ First public release.
 - GitHub Actions template for Android apps.
 - Claude Code plugin and marketplace manifests.
 
-[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...v1.3.0
