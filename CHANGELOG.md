@@ -5,6 +5,8 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-03
+
 ### Added
 - `release-verifier` agent: builds the release variant, installs it on an emulator, walks the screens, scans logcat
   for crashes and R8 errors, measures cold start and returns a short report. Emulator only.
@@ -39,7 +41,8 @@ First public release.
 - GitHub Actions template for Android apps.
 - Claude Code plugin and marketplace manifests.
 
-[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/tahacan3/claude-android-skill/releases/tag/v1.0.0
