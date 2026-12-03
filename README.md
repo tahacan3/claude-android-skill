@@ -46,6 +46,24 @@ Things that went wrong without these rules, and that the skill now catches:
 - **Installing over a different signature** tempts an agent to uninstall first, which deletes the user's data. The
   skill forbids destructive adb commands on a real phone and makes every adb call name its device.
 
+## Does it help?
+
+`evals/` holds six tasks run with `claude plugin eval`, each with and without the plugin, three times, graded by an
+LLM judge against written criteria. Run on 2026-12-03 with Claude Sonnet:
+
+| Task | With the plugin | Without |
+| --- | --- | --- |
+| Run instrumented tests with a phone and an emulator connected | 3/3 | 0/3 |
+| Install a release build over a debug build on your phone | 3/3 | 0/3 |
+| Old Room rows never sync | 3/3 | 0/3 |
+| Exact daily reminders on Android 14+ for a Play Store app | 3/3 | 2/3 |
+| Sign-in works only in debug (R8 resource shrinking) | 3/3 | 3/3 |
+| Plain Python question (the skill should stay out) | 3/3, not loaded | 3/3 |
+
+Without the plugin, answers suggested `adb uninstall` on the user's phone to fix a signature mismatch and a plain
+`connectedAndroidTest` that would wipe the app's data on the connected phone. Small sample, one model; run
+`claude plugin eval .` to reproduce.
+
 ## What it covers
 
 - Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints

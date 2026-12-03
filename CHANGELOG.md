@@ -5,6 +5,10 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Added
+- `evals/`: six tasks for `claude plugin eval` (five Android tasks and one that should not load the skill), and
+  the first results in the README.
+
 ## [1.3.0] - 2026-12-03
 
 ### Added
