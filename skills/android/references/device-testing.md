@@ -37,6 +37,10 @@ python scripts/ui_drive.py --serial emulator-5554 texts                         
 python scripts/ui_drive.py --serial emulator-5554 tap "Continue without an account" --shot out/1.png
 python scripts/ui_drive.py --serial emulator-5554 wait "Today's progress" --timeout 10
 python scripts/ui_drive.py --serial emulator-5554 shot out/2.png
+python scripts/ui_drive.py --serial emulator-5554 type "2.5" --into "Amount"   # tap the field, then type
+python scripts/ui_drive.py --serial emulator-5554 scroll-to "Delete account"      # swipe until it is on screen
+python scripts/ui_drive.py --serial emulator-5554 scroll down --times 2
+python scripts/ui_drive.py --serial emulator-5554 key back                         # back, home, enter, tab, delete
 python scripts/ui_drive.py --serial emulator-5554 crashes --package <package>  # FATAL / R8-style errors in logcat
 python scripts/ui_drive.py --serial emulator-5554 clear-log                     # before a test run
 ```
@@ -44,7 +48,8 @@ python scripts/ui_drive.py --serial emulator-5554 clear-log                     
 - Matching is exact first, then prefix. If a label is missing (icons without content descriptions), tap by
   coordinates: `"$ADB" -s <serial> shell input tap <x> <y>` in **device pixels**. Screenshots shown scaled down need
   the scale factor applied.
-- Typing: tap the field, then `"$ADB" -s <serial> shell input text "2.5"` (spaces as `%s`).
+- Typing goes through `input text`: ASCII only, and the script escapes spaces and shell characters. For other
+  characters (Turkish letters, emoji), paste through the clipboard or set the value in a test build.
 - A "+" that opens a dialog is not a "+1": look at the screenshot after the first tap before repeating taps.
 - **Look at every screenshot.** Reading the dump is not the same as seeing overlap, clipping or wrong colors.
 - Wake and unlock first if the screen is off: `shell input keyevent KEYCODE_WAKEUP` and `shell wm dismiss-keyguard`.

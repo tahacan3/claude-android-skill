@@ -12,14 +12,18 @@
       "name": "android",
       "source": "./",
       "description": "Playbook for building, testing and shipping native Android apps with Kotlin and Jetpack Compose.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "tahacan3",
         "url": "https://github.com/tahacan3"
       },
       "homepage": "https://github.com/tahacan3/claude-android-skill",
       "category": "development",
-      "keywords": ["android", "kotlin", "jetpack-compose"]
+      "keywords": [
+        "android",
+        "kotlin",
+        "jetpack-compose"
+      ]
     }
   ]
 }

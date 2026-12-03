@@ -70,6 +70,8 @@ Things that went wrong without these rules, and that the skill now catches:
 
 ```
 .claude-plugin/              plugin and marketplace manifests
+hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
+tests/                       hook tests and repository checks (run in CI)
 assets/demo.gif              the animation at the top of this page
 skills/android/
   SKILL.md                   entry point: when to use, hard safety rules, workflows, index
@@ -90,6 +92,18 @@ build-tools) and a JDK (Android Studio's bundled `jbr` works).
 The skill tells Claude to address every adb command to an explicit device serial, never to uninstall or clear data
 on a real phone, to test every build on an emulator first, and to ask before installs, deploys, store uploads and paid
 API calls. `app_data.sh restore` refuses non-emulator serials.
+
+Installed as a plugin, it also adds a `PreToolUse` hook (`hooks/adb_guard.py`) that enforces this before a command
+runs:
+
+- refuses adb commands that act on a device without naming one
+- refuses `uninstall`, `pm clear`, `rm`, `settings put` and similar on anything that is not an emulator
+- asks you before an install on a real phone, and refuses one without `-r` (which would lose your data)
+- refuses Gradle's `connected*AndroidTest` and `uninstall*` tasks while a phone is connected, unless
+  `ANDROID_SERIAL` points at an emulator (they uninstall the app from every device when they finish)
+
+The hook reads the command text, so it can miss a command assembled at run time. It needs Python 3; without it,
+the hook does nothing.
 
 ## Status
 

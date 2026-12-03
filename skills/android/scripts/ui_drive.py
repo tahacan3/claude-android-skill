@@ -5,11 +5,17 @@ Examples:
   python ui_drive.py --serial emulator-5554 tap "Save" --shot out/after-save.png
   python ui_drive.py --serial emulator-5554 wait "Today's progress" --timeout 10
   python ui_drive.py --serial emulator-5554 shot out/screen.png
+  python ui_drive.py --serial emulator-5554 type "Morning walk" --into "Name"
+  python ui_drive.py --serial emulator-5554 scroll down --times 2
+  python ui_drive.py --serial emulator-5554 scroll-to "Delete account"
+  python ui_drive.py --serial emulator-5554 key back
   python ui_drive.py --serial emulator-5554 clear-log
   python ui_drive.py --serial emulator-5554 crashes --package com.example.app
 
 adb is taken from --adb, then $ADB_NATIVE, then $ADB, then "adb" on PATH (see find_sdk.sh). --serial is required on
 purpose: with a phone and an emulator attached, a command without it may hit the user's phone.
+
+`type` uses `adb shell input text`, which only types ASCII; for other characters set the field's text another way.
 
 Matching: exact text or content description first, then prefix, then substring. Compose exposes both to the
 accessibility tree, so most buttons can be found by their label.
@@ -27,6 +33,7 @@ CRASH_PATTERNS = re.compile(
     r"FATAL EXCEPTION|ClassNotFoundException|NoSuchMethodError|NoSuchFieldException|"
     r"Resources\$NotFoundException|SerializationException|ANR in "
 )
+SHELL_SPECIAL = set("()<>|;&*\\~\"'`$?#![]{}")
 NODE = re.compile(r"<node [^>]*>")
 BOUNDS = re.compile(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"')
 
@@ -78,6 +85,28 @@ class Device:
                 if (text and match(text)) or (desc and match(desc)):
                     return x, y
         return None
+
+    def size(self):
+        """(width, height) in pixels; an override from `wm size` wins over the physical size."""
+        out = self.run("shell", "wm", "size", check=True).stdout.decode()
+        sizes = dict(re.findall(r"(Physical|Override) size: (\d+x\d+)", out))
+        w, h = (sizes.get("Override") or sizes["Physical"]).split("x")
+        return int(w), int(h)
+
+    def swipe(self, direction):
+        w, h = self.size()
+        x, top, bottom = w // 2, int(h * 0.3), int(h * 0.7)
+        # "down" moves the content up to reveal what is below: drag from bottom to top.
+        y1, y2 = (bottom, top) if direction == "down" else (top, bottom)
+        self.run("shell", "input", "swipe", str(x), str(y1), str(x), str(y2), "300", check=True)
+        time.sleep(0.6)
+
+    def type_text(self, text):
+        if any(ord(c) > 126 for c in text):
+            sys.exit("input text only types ASCII characters")
+        # The device shell parses the argument again: escape its special characters; %s is a space.
+        escaped = "".join("\\" + c if c in SHELL_SPECIAL else c for c in text).replace(" ", "%s")
+        self.run("shell", "input", "text", escaped, check=True)
 
     def screenshot(self, path):
         data = self.run("exec-out", "screencap", "-p", check=True).stdout
@@ -134,6 +163,18 @@ def main():
     w.add_argument("--timeout", type=float, default=10.0)
     s = sub.add_parser("shot", help="save a PNG screenshot")
     s.add_argument("path")
+    ty = sub.add_parser("type", help="type ASCII text into the focused field (or tap --into first)")
+    ty.add_argument("text")
+    ty.add_argument("--into", help="tap the element with this text or content description first")
+    sc = sub.add_parser("scroll", help="swipe the screen; down reveals content below")
+    sc.add_argument("direction", choices=["down", "up"])
+    sc.add_argument("--times", type=int, default=1)
+    st = sub.add_parser("scroll-to", help="scroll until a text appears, then print its position")
+    st.add_argument("label")
+    st.add_argument("--direction", choices=["down", "up"], default="down")
+    st.add_argument("--max", type=int, default=10, help="most swipes before giving up (default 10)")
+    k = sub.add_parser("key", help="press a key: back, home, enter, tab, delete, or a KEYCODE_ name or number")
+    k.add_argument("name")
     c = sub.add_parser("crashes", help="print crash and R8-style error lines from logcat; exit 1 if any")
     c.add_argument("--package", help="only lines from this app's processes")
     sub.add_parser("clear-log", help="clear logcat")
@@ -161,6 +202,34 @@ def main():
                 return
             time.sleep(0.5)
         sys.exit(f"timeout: {a.label!r} did not appear in {a.timeout}s")
+    elif a.cmd == "type":
+        if a.into:
+            pos = dev.find(a.into)
+            if not pos:
+                sys.exit(f"not found: {a.into!r}")
+            dev.run("shell", "input", "tap", str(pos[0]), str(pos[1]), check=True)
+            time.sleep(0.5)
+        dev.type_text(a.text)
+        print(f"typed {a.text!r}")
+    elif a.cmd == "scroll":
+        for _ in range(a.times):
+            dev.swipe(a.direction)
+        print(f"scrolled {a.direction} x{a.times}")
+    elif a.cmd == "scroll-to":
+        for i in range(a.max + 1):
+            pos = dev.find(a.label)
+            if pos:
+                print(f"found {a.label!r} at {pos} after {i} swipe(s)")
+                return
+            if i < a.max:
+                dev.swipe(a.direction)
+        sys.exit(f"not found after {a.max} swipes: {a.label!r}")
+    elif a.cmd == "key":
+        names = {"back": "KEYCODE_BACK", "home": "KEYCODE_HOME", "enter": "KEYCODE_ENTER", "tab": "KEYCODE_TAB",
+                 "delete": "KEYCODE_DEL"}
+        code = names.get(a.name.lower(), a.name)
+        dev.run("shell", "input", "keyevent", code, check=True)
+        print(f"pressed {code}")
     elif a.cmd == "shot":
         dev.screenshot(a.path)
     elif a.cmd == "crashes":

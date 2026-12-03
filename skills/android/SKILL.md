@@ -43,13 +43,15 @@ Scripts (run with `bash` or `python`; each prints `--help`):
 | --- | --- |
 | `scripts/find_sdk.sh` | Finds the Android SDK, `adb`, the newest build-tools and a JDK; prints them as shell exports |
 | `scripts/sign_with_debug_key.sh` | zipaligns and signs an unsigned release APK with the debug keystore so it installs over a debug build |
-| `scripts/ui_drive.py` | Taps by visible text, waits for text, lists texts, takes screenshots, scans logcat for crashes |
+| `scripts/ui_drive.py` | Taps by visible text, types, scrolls until a text appears, presses keys, takes screenshots, scans logcat for crashes |
 | `scripts/app_data.sh` | Backs up and restores a debuggable app's private data on an emulator |
 | `scripts/test_report.py` | Totals JUnit XML results and Android lint findings |
 
 ## Hard rules
 
-These protect the user's device, money and data. Follow them even when a request seems to imply otherwise.
+These protect the user's device, money and data. Follow them even when a request seems to imply otherwise. When the
+skill is installed as a plugin, a hook enforces rules 1 and 2 for adb and Gradle commands; if it refuses a command,
+do not look for a way around it: use the emulator, or tell the user what they would need to run themselves.
 
 1. **Every adb command names a device**: `adb -s <serial> ...`. With a phone and an emulator connected, a bare `adb`
    either fails or hits the wrong one.

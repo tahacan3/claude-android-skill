@@ -1,0 +1,52 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Repository checks
+        run: python tests/check_repo.py
+
+      - name: Hook tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Shell syntax
+        run: for f in skills/android/scripts/*.sh hooks/*.sh; do bash -n "$f" && echo "ok $f"; done
+
+      - name: ShellCheck
+        if: runner.os == 'Linux'
+        run: shellcheck -S warning skills/android/scripts/*.sh hooks/*.sh
+
+      - name: Python scripts compile and print help
+        run: |
+          python -W error -m py_compile skills/android/scripts/*.py hooks/*.py
+          python skills/android/scripts/ui_drive.py --help > /dev/null
+          python skills/android/scripts/test_report.py --help > /dev/null
+
+      - name: find_sdk.sh on this OS
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdk/platform-tools" "$RUNNER_TEMP/sdk/build-tools/35.0.0" "$RUNNER_TEMP/sdk/build-tools/36.0.0"
+          printf '#!/bin/sh\n' > "$RUNNER_TEMP/sdk/platform-tools/adb"; chmod +x "$RUNNER_TEMP/sdk/platform-tools/adb"
+          out=$(ANDROID_HOME="$RUNNER_TEMP/sdk" bash skills/android/scripts/find_sdk.sh)
+          echo "$out"
+          echo "$out" | grep -q 'build-tools/36.0.0'
+          echo "$out" | grep -q 'JAVA_HOME='
