@@ -100,6 +100,11 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 
 ### C. Verify a release build
 
+When the skill is installed as a plugin, hand this to the `release-verifier` agent: it runs these steps on an
+emulator and returns a short report, keeping Gradle and logcat output out of the conversation. Give it the project
+directory, the package and the flows to walk. Read its report and look at the screenshots it lists before saying the
+build works.
+
 1. `./gradlew :app:assembleRelease`, then `bash scripts/sign_with_debug_key.sh <unsigned.apk> <out.apk>`.
 2. Boot an emulator, `adb -s emulator-5554 install -r <out.apk>`.
 3. Launch with `adb -s emulator-5554 shell am start -W -n <package>/<activity>` (prints `TotalTime` in ms).

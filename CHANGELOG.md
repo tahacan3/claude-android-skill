@@ -5,6 +5,10 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Added
+- `release-verifier` agent: builds the release variant, installs it on an emulator, walks the screens, scans logcat
+  for crashes and R8 errors, measures cold start and returns a short report. Emulator only.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added

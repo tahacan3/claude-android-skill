@@ -19,6 +19,12 @@ elif listed[plugin["name"]].get("version") != plugin["version"]:
                   f"{listed[plugin['name']].get('version')}")
 json.load(open("hooks/hooks.json", encoding="utf-8"))
 
+for f in glob.glob("agents/*.md"):
+    fm = re.match(r"---\n(.*?)\n---\n", open(f, encoding="utf-8").read(), re.S)
+    if not fm or not re.search(r"^name: \S+", fm.group(1), re.M) or \
+            not re.search(r"^description: .+", fm.group(1), re.M):
+        errors.append(f"{f}: needs frontmatter with name and description")
+
 skill = open("skills/android/SKILL.md", encoding="utf-8").read()
 m = re.match(r"---\nname: (\S+)\ndescription: (.+?)\n---\n", skill, re.S)
 if not m:

@@ -63,6 +63,7 @@ Things that went wrong without these rules, and that the skill now catches:
 - CI with GitHub Actions (a ready workflow in `skills/android/templates/`)
 - Performance and stability: startup, Baseline Profiles, jank, ANRs, LeakCanary, Crashlytics
 - R8 and resource shrinking failures and keep rules, local release signing, small debug APKs
+- A `release-verifier` agent that checks a release build on an emulator and returns a short report
 - Emulator and phone testing over adb: UI driving by text, screenshots, logcat scans, app data backup, time travel
 - Google Play launch checklist, security scanners, backup rules, privacy texts
 - Windows and Git Bash pitfalls
@@ -72,6 +73,7 @@ Things that went wrong without these rules, and that the skill now catches:
 ```
 .claude-plugin/              plugin and marketplace manifests
 hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
+agents/release-verifier.md   agent that builds, installs and walks a release build on an emulator and reports
 tests/                       hook tests and repository checks (run in CI)
 assets/demo.gif              the animation at the top of this page
 skills/android/
