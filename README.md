@@ -11,6 +11,8 @@ notification actions, Glance widgets, Google sign-in, offline-first Firestore sy
 serverless backend for an LLM feature, R8 release builds and Play Store preparation. Most rules come with the bug
 that taught them.
 
+![Installing the plugin in Claude Code](assets/demo.gif)
+
 ## Install
 
 In Claude Code:
@@ -68,6 +70,7 @@ Things that went wrong without these rules, and that the skill now catches:
 
 ```
 .claude-plugin/              plugin and marketplace manifests
+assets/demo.gif              the animation at the top of this page
 skills/android/
   SKILL.md                   entry point: when to use, hard safety rules, workflows, index
   references/*.md            one topic per file, loaded only when needed
