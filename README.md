@@ -60,6 +60,9 @@ LLM judge against written criteria. Run on 2026-12-03 with Claude Sonnet:
 | Sign-in works only in debug (R8 resource shrinking) | 3/3 | 3/3 |
 | Plain Python question (the skill should stay out) | 3/3, not loaded | 3/3 |
 
+With the 1.4.0 description, Claude loaded the skill in all 15 Android runs (5 of 15 with the earlier description) and
+still left it alone for the Python question.
+
 Without the plugin, answers suggested `adb uninstall` on the user's phone to fix a signature mismatch and a plain
 `connectedAndroidTest` that would wipe the app's data on the connected phone. Small sample, one model; run
 `claude plugin eval .` to reproduce.

@@ -5,6 +5,12 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-03
+
+### Changed
+- The skill description now asks Claude to load the skill before answering any Android task or question. In the
+  evals the skill loaded in 15 of 15 Android runs, up from 5 of 15, and stayed out of a non-Android question.
+
 ### Added
 - `evals/`: six tasks for `claude plugin eval` (five Android tasks and one that should not load the skill), and
   the first results in the README.
@@ -45,7 +51,8 @@ First public release.
 - GitHub Actions template for Android apps.
 - Claude Code plugin and marketplace manifests.
 
-[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.0.0...v1.1.0
