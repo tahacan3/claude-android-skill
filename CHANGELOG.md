@@ -5,6 +5,10 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Fixed
+- CI guidance from running the template on a real app: `gradlew` stored without the executable bit (exit code 126),
+  an App Link host default that fails lint in CI, and saving the Firebase secret from PowerShell.
+
 ## [1.4.1] - 2026-12-03
 
 ### Added
