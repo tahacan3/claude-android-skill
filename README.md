@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/tahacan3/claude-android-skill)](https://github.com/tahacan3/claude-android-skill/releases)
+[![Check](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml/badge.svg)](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml)
 
 **Teach Claude Code to build, test and ship native Android apps** with Kotlin and Jetpack Compose, from an empty
 folder to a Google Play release, without wiping your phone along the way.
@@ -109,7 +110,8 @@ the hook does nothing.
 
 Written in December 2026. Library versions in the examples are from that time; Play policies change often, so the
 launch checklist names what to check rather than promising current rules. The scripts were developed on Windows with
-Git Bash; macOS and Linux paths are handled but less tested. Issues and pull requests are welcome.
+Git Bash; macOS and Linux paths are handled but less tested. Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), and
+[CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## License
 

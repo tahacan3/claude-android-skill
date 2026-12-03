@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this skill. Versions follow [Semantic Versioning](https://semver.org/): a new topic or script
+is a minor version, a fix or wording change is a patch.
+
+## [Unreleased]
+
+### Added
+- `ui_drive.py type` types any text on an emulator, including Turkish letters, accents and emoji, through the
+  clipboard (`scripts/clip/Clip.java`); real phones still get ASCII only.
+- `CHANGELOG.md`, `CONTRIBUTING.md` and a CI status badge.
+
+## [1.1.0] - 2026-12-03
+
+### Added
+- `PreToolUse` hook (`hooks/adb_guard.py`) that refuses adb commands without a device, data-destroying adb commands
+  on anything but an emulator, and Gradle `connected*AndroidTest` / `uninstall*` tasks while a phone is connected;
+  asks before an install on a real phone.
+- `ui_drive.py`: `type`, `scroll`, `scroll-to` and `key` commands.
+- Repository CI: hook tests, manifest and link checks, ShellCheck and Python checks on Linux and macOS.
+
+## [1.0.0] - 2026-12-02
+
+First public release.
+
+### Added
+- `SKILL.md` with hard safety rules for real devices and workflows for a new app, a new feature, verifying a release
+  build, installing on a phone and preparing a Play Store release.
+- References: project setup, architecture and Room, DataStore, Hilt, networking, Compose UI, tablets and foldables,
+  permissions, notifications and exact alarms, widgets, sign-in and sync, billing, testing, CI, performance and
+  Crashlytics, R8, device testing, Play launch, security, Windows pitfalls.
+- Scripts: `find_sdk.sh`, `sign_with_debug_key.sh`, `ui_drive.py`, `app_data.sh`, `test_report.py`.
+- GitHub Actions template for Android apps.
+- Claude Code plugin and marketplace manifests.
+
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/tahacan3/claude-android-skill/releases/tag/v1.0.0

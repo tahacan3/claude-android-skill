@@ -42,6 +42,13 @@ jobs:
           python skills/android/scripts/ui_drive.py --help > /dev/null
           python skills/android/scripts/test_report.py --help > /dev/null
 
+      - name: Clipboard helper compiles against the Android SDK
+        if: runner.os == 'Linux'
+        run: |
+          jar=$(ls -d "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)
+          echo "using $jar"
+          javac -nowarn --release 8 -cp "$jar" -d "$RUNNER_TEMP" skills/android/scripts/clip/Clip.java
+
       - name: find_sdk.sh on this OS
         run: |
           mkdir -p "$RUNNER_TEMP/sdk/platform-tools" "$RUNNER_TEMP/sdk/build-tools/35.0.0" "$RUNNER_TEMP/sdk/build-tools/36.0.0"

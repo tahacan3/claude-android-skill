@@ -48,8 +48,10 @@ python scripts/ui_drive.py --serial emulator-5554 clear-log                     
 - Matching is exact first, then prefix. If a label is missing (icons without content descriptions), tap by
   coordinates: `"$ADB" -s <serial> shell input tap <x> <y>` in **device pixels**. Screenshots shown scaled down need
   the scale factor applied.
-- Typing goes through `input text`: ASCII only, and the script escapes spaces and shell characters. For other
-  characters (Turkish letters, emoji), paste through the clipboard or set the value in a test build.
+- `type` sends ASCII through `input text` (the script escapes spaces and shell characters). `input text` cannot type
+  anything else, so for Turkish letters, accents or emoji the script puts the text on the emulator's clipboard with a
+  small helper (`scripts/clip/Clip.java`, compiled once with the SDK's javac and d8) and presses Paste. It refuses
+  this on a real phone, where it would overwrite the user's clipboard.
 - A "+" that opens a dialog is not a "+1": look at the screenshot after the first tap before repeating taps.
 - **Look at every screenshot.** Reading the dump is not the same as seeing overlap, clipping or wrong colors.
 - Wake and unlock first if the screen is off: `shell input keyevent KEYCODE_WAKEUP` and `shell wm dismiss-keyguard`.

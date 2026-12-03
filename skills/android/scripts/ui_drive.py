@@ -15,12 +15,18 @@ Examples:
 adb is taken from --adb, then $ADB_NATIVE, then $ADB, then "adb" on PATH (see find_sdk.sh). --serial is required on
 purpose: with a phone and an emulator attached, a command without it may hit the user's phone.
 
-`type` uses `adb shell input text`, which only types ASCII; for other characters set the field's text another way.
+`type` uses `adb shell input text` for ASCII. Other text (Turkish letters, emoji) goes through the clipboard on an
+emulator: a small helper (clip/Clip.java) is compiled once with the SDK's javac and d8, pushed to the emulator, puts the
+text on the clipboard, and the script presses Paste. It refuses this on a real phone, where it would overwrite the
+user's clipboard. It needs an SDK platform, build-tools and a JDK (JAVA_HOME).
 
 Matching: exact text or content description first, then prefix, then substring. Compose exposes both to the
 accessibility tree, so most buttons can be found by their label.
 """
 import argparse
+import base64
+import hashlib
+import tempfile
 import html
 import os
 import re
@@ -103,10 +109,24 @@ class Device:
 
     def type_text(self, text):
         if any(ord(c) > 126 for c in text):
-            sys.exit("input text only types ASCII characters")
+            self.paste_text(text)
+            return
         # The device shell parses the argument again: escape its special characters; %s is a space.
         escaped = "".join("\\" + c if c in SHELL_SPECIAL else c for c in text).replace(" ", "%s")
         self.run("shell", "input", "text", escaped, check=True)
+
+    def paste_text(self, text):
+        if not re.match(r"^emulator-\d+$", self.serial):
+            sys.exit("text outside ASCII is typed through the clipboard, which would overwrite the clipboard on a real "
+                     "phone; use an emulator or ASCII text")
+        dex = build_clip_dex(self.adb)
+        remote = "/data/local/tmp/ui_drive_clip.dex"
+        self.run("push", dex, remote, check=True)
+        b64 = base64.b64encode(text.encode("utf-8")).decode()
+        res = self.run("shell", f"CLASSPATH={remote} app_process / Clip {b64}", check=True)
+        if b"ok" not in res.stdout:
+            sys.exit("clipboard helper failed: " + (res.stdout + res.stderr).decode("utf-8", "replace").strip())
+        self.run("shell", "input", "keyevent", "KEYCODE_PASTE", check=True)
 
     def screenshot(self, path):
         data = self.run("exec-out", "screencap", "-p", check=True).stdout
@@ -114,6 +134,42 @@ class Device:
         with open(path, "wb") as f:
             f.write(data)
         print(f"screenshot: {path}")
+
+
+def newest(directory, prefix=""):
+    """Highest-versioned entry in a directory (35.0.0 < 36.0.0, android-36 < android-37.0)."""
+    names = [d for d in os.listdir(directory) if d.startswith(prefix)] if os.path.isdir(directory) else []
+    key = lambda d: [int(x) if x.isdigit() else 0 for x in re.split(r"[-.]", d[len(prefix):])]
+    return os.path.join(directory, max(names, key=key)) if names else None
+
+
+def build_clip_dex(adb):
+    """Compile clip/Clip.java to a dex once per source version; cached in the temp directory.
+
+    The SDK is found from adb's own location (<sdk>/platform-tools/adb), which is the path this process can see.
+    """
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip", "Clip.java")
+    digest = hashlib.sha256(open(src, "rb").read()).hexdigest()[:12]
+    out_dir = os.path.join(tempfile.gettempdir(), f"ui_drive_clip_{digest}")
+    dex = os.path.join(out_dir, "classes.dex")
+    if os.path.isfile(dex):
+        return dex
+    sdk = os.path.dirname(os.path.dirname(os.path.abspath(shutil.which(adb) or adb)))
+    platform, tools = newest(os.path.join(sdk, "platforms"), "android-"), newest(os.path.join(sdk, "build-tools"))
+    jdk = os.environ.get("JAVA_HOME")
+    javac = os.path.join(jdk, "bin", "javac.exe" if os.name == "nt" else "javac") if jdk else shutil.which("javac")
+    if not (platform and tools and javac and os.path.exists(javac)):
+        sys.exit(f"typing non-ASCII text needs an SDK platform and build-tools under {sdk} and a JDK (JAVA_HOME); "
+                 'run eval "$(bash find_sdk.sh)" first')
+    android_jar = os.path.join(platform, "android.jar")
+    d8 = os.path.join(tools, "d8.bat" if os.name == "nt" else "d8")
+    os.makedirs(out_dir, exist_ok=True)
+    for cmd in ([javac, "-nowarn", "--release", "8", "-cp", android_jar, "-d", out_dir, src],
+                [d8, "--min-api", "26", "--output", out_dir, os.path.join(out_dir, "Clip.class")]):
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode != 0:
+            sys.exit(f"building the clipboard helper failed: {res.stderr.decode('utf-8', 'replace').strip()}")
+    return dex
 
 
 def unescape(s):
@@ -163,7 +219,7 @@ def main():
     w.add_argument("--timeout", type=float, default=10.0)
     s = sub.add_parser("shot", help="save a PNG screenshot")
     s.add_argument("path")
-    ty = sub.add_parser("type", help="type ASCII text into the focused field (or tap --into first)")
+    ty = sub.add_parser("type", help="type text into the focused field (or tap --into first); non-ASCII: emulator only")
     ty.add_argument("text")
     ty.add_argument("--into", help="tap the element with this text or content description first")
     sc = sub.add_parser("scroll", help="swipe the screen; down reveals content below")
