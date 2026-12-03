@@ -35,6 +35,8 @@ python -m unittest discover -s tests       # hook tests
 
 If you change behaviour users notice, add a line under `[Unreleased]` in `CHANGELOG.md`. When a version is released,
 bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (CI checks they match).
+Then rebuild the plugin directory edition, which leaves out the hook, scripts and agent:
+`python tools/make_directory_branch.py` and `git push -f origin directory`.
 
 ## Safety
 

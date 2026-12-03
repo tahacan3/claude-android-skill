@@ -19,5 +19,6 @@
     "adb",
     "r8",
     "testing"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }

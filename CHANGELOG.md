@@ -5,6 +5,14 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Added
+- Plugin icon, and a `directory` branch built by `tools/make_directory_branch.py` for the Claude plugin directory:
+  the skill and references without the hook, scripts and agent, which the directory accepts only from verified
+  organizations.
+
+### Fixed
+- The skill description is quoted, so YAML parsers do not misread the colon in it.
+
 ## [1.4.0] - 2026-12-03
 
 ### Changed
