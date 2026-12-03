@@ -5,10 +5,13 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-03
+
 ### Added
 - Plugin icon, and a `directory` branch built by `tools/make_directory_branch.py` for the Claude plugin directory:
   the skill and references without the hook, scripts and agent, which the directory accepts only from verified
   organizations.
+- `PRIVACY.md`: the plugin collects, stores and sends no data.
 
 ### Fixed
 - The skill description is quoted, so YAML parsers do not misread the colon in it.
@@ -59,7 +62,8 @@ First public release.
 - GitHub Actions template for Android apps.
 - Claude Code plugin and marketplace manifests.
 
-[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/tahacan3/claude-android-skill/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/tahacan3/claude-android-skill/compare/v1.1.0...v1.2.0
