@@ -15,7 +15,7 @@ import tempfile
 
 REPO = "https://github.com/tahacan3/claude-android-skill"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DROP = ["hooks", "agents", "tests", "evals", "tools", ".github", "skills/android/scripts"]
+DROP = ["hooks", "agents", "tests", "evals", "tools", ".github", "skills/android/scripts", "CHANGELOG.md"]
 
 
 def git(*args, cwd=ROOT):
@@ -72,6 +72,15 @@ def main():
               "(`device-testing.md`: tap by text, screenshot each screen)"),
              ("`python scripts/ui_drive.py --serial emulator-5554 crashes --package <package>` must report zero lines.",
               "`adb -s emulator-5554 logcat -d` must show no `FATAL EXCEPTION` for the app."),
+             )
+
+        # The directory flags `eval "$(...)"` as download-and-run; the script it runs is not in this edition anyway.
+        edit("skills/android/references/device-testing.md",
+             ("Set up the tools once per shell: `eval \"$(bash scripts/find_sdk.sh)\"` exports `ANDROID_SDK`, `ADB`,"
+              " `BUILD_TOOLS`\nand `JAVA_HOME` when it finds them.",
+              "Set up the tools once per shell: point `ADB` at `platform-tools/adb` in the Android SDK (Android Studio"
+              " shows the SDK\npath under Settings > Languages & Frameworks > Android SDK), and `BUILD_TOOLS` at the"
+              " newest folder in\n`build-tools/`."),
              )
 
         with open("README.md", encoding="utf-8") as f:
