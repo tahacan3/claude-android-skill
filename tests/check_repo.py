@@ -3,6 +3,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,7 +44,9 @@ for f in docs:
                 not os.path.exists(os.path.join("skills/android/references", name)):
             errors.append(f"{f}: mentions missing reference {name}")
 
-for f in glob.glob("**/*", recursive=True):
+# Only files git tracks: ignored output (eval results, builds) may hold local paths and is never published.
+tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.splitlines()
+for f in tracked:
     if os.path.isfile(f) and f.endswith((".md", ".py", ".sh", ".json", ".yml")):
         text = open(f, encoding="utf-8", errors="replace").read()
         if re.search(r"(?i)[a-z]:[\\/]+Users[\\/]+(?!me[\\/])|/Users/(?!me/)[a-z]|/home/(?!me/)[a-z]", text) and "check_repo.py" not in f:
