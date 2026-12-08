@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "android",
+      "name": "android-field-guide",
       "source": "./",
       "description": "Playbook for building, testing and shipping native Android apps with Kotlin and Jetpack Compose.",
       "version": "1.7.0",

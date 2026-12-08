@@ -1,5 +1,5 @@
 {
-  "name": "android",
+  "name": "android-field-guide",
   "version": "1.7.0",
   "description": "Playbook for building, testing and shipping native Android apps with Kotlin and Jetpack Compose: architecture, Room, networking, notifications, widgets, sign-in, billing, testing, R8 release builds, safe device testing over adb and Google Play launch.",
   "author": {
