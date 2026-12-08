@@ -5,6 +5,11 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Added
+- `references/planning.md` and `/android:plan`: plan an app before building it (idea, users, competitors, features,
+  money, privacy, milestones) and keep the result in `PLAN.md`.
+- CI job that builds and tests an app made from the starter with `new_app.py`.
+
 ## [1.5.0] - 2026-12-09
 
 ### Added

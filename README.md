@@ -43,6 +43,7 @@ Claude uses it automatically when a task involves an Android app; you can also c
 It does not only stop mistakes; it gives Claude tested building blocks to start from:
 
 ```
+/android:plan a notes app for students
 /android:new-app my-notes a list of notes with a title and a short text, and a settings screen
 /android:add-feature search
 ```
@@ -98,7 +99,8 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
   and CI, building and passing lint as generated
 - Feature recipes with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation,
   photo picker, daily reminder, CSV export and import, a second language
-- Commands: `/android:new-app` starts an app from the starter, `/android:add-feature` adds a recipe to your app
+- Planning before code: idea, users, competitors, features, money, privacy and milestones in a one-page `PLAN.md`
+- Commands: `/android:plan` plans an app, `/android:new-app` starts it from the starter, `/android:add-feature` adds a recipe
 - Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints
 - Architecture: pure Kotlin rules, one repository, a manual DI container (and when to move to Hilt), Room and tested migrations, DataStore
   settings, shared Flows
@@ -124,6 +126,7 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 ```
 .claude-plugin/              plugin and marketplace manifests
 hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
+commands/plan.md             /android:plan: plan an app and write PLAN.md
 commands/new-app.md          /android:new-app: a new app from the starter
 commands/add-feature.md      /android:add-feature: add a recipe to an app
 agents/release-verifier.md   agent that builds, installs and walks a release build on an emulator and reports

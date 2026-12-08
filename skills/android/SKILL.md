@@ -19,6 +19,7 @@ releases before pinning.
 
 | Topic | Reference |
 | --- | --- |
+| Before any code: idea, users, competitors, features, money, privacy, milestones, `PLAN.md` | [references/planning.md](references/planning.md) |
 | New project, Gradle, version catalog, build types, local secrets | [references/project-setup.md](references/project-setup.md) |
 | Layers, manual DI or Hilt, Room, migrations, DataStore settings, Flows, coroutines | [references/architecture-and-data.md](references/architecture-and-data.md) |
 | HTTP APIs: Retrofit or Ktor, OkHttp, errors, offline first, auth headers, MockWebServer | [references/networking.md](references/networking.md) |
@@ -82,7 +83,7 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 
 ### A. Start a new app
 
-1. Agree on the scope and write a short spec: screens, data, which features need Android APIs (notifications,
+1. Plan first (`planning.md`; the user can call `/android:plan`): agree on the scope and write a short spec: screens, data, which features need Android APIs (notifications,
    alarms, widgets, sign-in, billing), who the users are and in which countries (this drives the legal work later).
 2. Fix the **package name** before registering it anywhere (Firebase, Play). It can never change on Play.
 3. Create the project from the starter: `python scripts/new_app.py <folder> --package <id> --name "<App Name>"`.
