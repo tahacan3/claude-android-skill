@@ -15,6 +15,10 @@ is a minor version, a fix or wording change is a patch.
 - `recipes/`: seven feature recipes, each tried on an app made from the starter: search, swipe to delete with undo,
   bottom navigation, photo picker, daily reminder, CSV export and import, a second language.
 - Commands `/android:new-app` and `/android:add-feature`.
+- README section "Build an app with it".
+
+### Fixed
+- The directory edition's README showed `{why}` and `{covers}` instead of those sections.
 
 ## [1.4.2] - 2026-12-03
 
