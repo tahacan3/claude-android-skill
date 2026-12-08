@@ -12,12 +12,12 @@ from the first idea to a Google Play release and the revenue after it.
 | Build | A tested starter app, a script that makes it yours, and recipes for common features (search, tabs, photos, reminders, CSV, languages) |
 | Fit | Android rules that hold in release builds and on real devices; accessibility, tablets, dark theme, localization, privacy by design |
 | Comply | Play policies with their dates, developer verification, user data and children's rules, privacy law per country, launch checklist, security scanners |
-| Earn | Play Billing subscriptions, server-side checks, a backend that keeps paid API keys off the phone |
+| Earn | Choosing a business model, Play fees and taxes, store listing and A/B tests, Play Billing, a backend that keeps paid API keys off the phone |
 | Protect | A hook and safe-testing rules that keep destructive adb commands off your phone and your data intact |
 
 It is distilled from shipping a real app end to end, and most rules come with the bug that taught them. The goal is
-for it to cover everything a new Android app needs; areas not covered yet, such as pricing, store listing growth
-and legal texts per country, are the next to grow.
+for it to cover everything a new Android app needs; areas not covered yet, such as design guidance and more
+feature recipes, are the next to grow.
 
 ![Installing the plugin in Claude Code](assets/demo.gif)
 
@@ -112,6 +112,7 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 - Google sign-in with Credential Manager, Firestore sync that survives offline devices, account deletion
 - A backend for paid APIs: token verification, server-side entitlement checks, atomic rate limits
 - Play Billing subscriptions, trials and server verification
+- Making money and finding users: business models, Play fees, taxes, store listing, A/B tests, ratings, retention
 - Unit tests with Robolectric, Compose UI tests, instrumented tests, coroutine test pitfalls, lint
 - CI with GitHub Actions (a ready workflow in `skills/android/templates/`)
 - Performance and stability: startup, Baseline Profiles, jank, ANRs, LeakCanary, Crashlytics

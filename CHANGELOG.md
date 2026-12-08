@@ -5,6 +5,10 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+### Added
+- `references/monetization-and-growth.md`: business models, Play's 2026 fee structure, taxes and payouts, store
+  listing, listing experiments, ratings and retention.
+
 ## [1.6.0] - 2026-12-09
 
 ### Added

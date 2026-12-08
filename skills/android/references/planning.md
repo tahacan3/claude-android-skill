@@ -46,7 +46,7 @@ reminders, CSV and a second language are already written and tested.
 
 Pick one and write why: free, paid up front, subscription, one-time unlock, ads, or none (a hobby app is fine).
 Subscriptions and anything with a server have running costs: list them (a monthly figure the user can accept).
-Play takes a fee and needs a payments profile; check the current terms before quoting numbers.
+Play takes a fee and needs a payments profile; `monetization-and-growth.md` has the models, fees and taxes.
 
 ## 6. Data and privacy
 

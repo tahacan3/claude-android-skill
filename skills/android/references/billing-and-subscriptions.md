@@ -74,6 +74,7 @@ quotas. For refunds and cancellations in real time, add Real-time developer noti
 
 ## Revenue facts to confirm before pricing
 
-Google's service fee for auto-renewing subscriptions has been 15% and varies by country and program. An app published
+Google's service fees changed in 2026 and vary by country, program and billing method; see
+`monetization-and-growth.md` for the current structure and taxes. An app published
 as free cannot later be changed to paid; in-app purchases can always be added to a free app. Confirm current numbers
 in Play Console; tax treatment of app income is country-specific and needs an accountant.

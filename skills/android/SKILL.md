@@ -35,6 +35,7 @@ releases before pinning.
 | Emulator and phone over adb, UI driving, screenshots, logcat, app data, dates | [references/device-testing.md](references/device-testing.md) |
 | GitHub Actions: tests, lint and build on every push; emulator tests in CI | [references/ci.md](references/ci.md) |
 | Staying allowed on Play: policy dates, target API, developer verification, user data, children, AI content, privacy law by country | [references/policy-and-compliance.md](references/policy-and-compliance.md) |
+| Choosing how the app makes money, Play fees, taxes, store listing, A/B tests, ratings, retention | [references/monetization-and-growth.md](references/monetization-and-growth.md) |
 | Play Console, testing tracks, data safety, policies, store listing | [references/play-store-launch.md](references/play-store-launch.md) |
 | Secrets, scanners, backup rules, Firestore rules, privacy texts | [references/security-and-privacy.md](references/security-and-privacy.md) |
 | Windows and Git Bash pitfalls | [references/windows-git-bash.md](references/windows-git-bash.md) |
