@@ -2,7 +2,8 @@
 
 Policies change several times a year. Treat the items below as the list of things to check, and confirm the current
 rule in Play Console and the Play Help Center before relying on any detail. Mark anything you could not confirm as
-unverified when reporting to the user.
+unverified when reporting to the user. For the rules behind this list and their dates (target API, developer
+verification, user data, children, privacy law) see `policy-and-compliance.md`.
 
 ## Account
 

@@ -11,7 +11,7 @@ from the first idea to a Google Play release and the revenue after it.
 | --- | --- |
 | Build | A tested starter app, a script that makes it yours, and recipes for common features (search, tabs, photos, reminders, CSV, languages) |
 | Fit | Android rules that hold in release builds and on real devices; accessibility, tablets, dark theme, localization, privacy by design |
-| Comply | Google Play launch checklist, data safety, policies, secrets and backup rules, security scanners |
+| Comply | Play policies with their dates, developer verification, user data and children's rules, privacy law per country, launch checklist, security scanners |
 | Earn | Play Billing subscriptions, server-side checks, a backend that keeps paid API keys off the phone |
 | Protect | A hook and safe-testing rules that keep destructive adb commands off your phone and your data intact |
 
@@ -119,6 +119,7 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 - A `release-verifier` agent that checks a release build on an emulator and returns a short report
 - Emulator and phone testing over adb: UI driving by text, screenshots, logcat scans, app data backup, time travel
 - Google Play launch checklist, security scanners, backup rules, privacy texts
+- Staying compliant: Play policy dates, target API, developer verification, user data, children, AI content, privacy law per country
 - Windows and Git Bash pitfalls
 
 ## Layout

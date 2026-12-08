@@ -34,6 +34,7 @@ releases before pinning.
 | R8, resource shrinking, keep rules, signing, APK size | [references/release-build-and-r8.md](references/release-build-and-r8.md) |
 | Emulator and phone over adb, UI driving, screenshots, logcat, app data, dates | [references/device-testing.md](references/device-testing.md) |
 | GitHub Actions: tests, lint and build on every push; emulator tests in CI | [references/ci.md](references/ci.md) |
+| Staying allowed on Play: policy dates, target API, developer verification, user data, children, AI content, privacy law by country | [references/policy-and-compliance.md](references/policy-and-compliance.md) |
 | Play Console, testing tracks, data safety, policies, store listing | [references/play-store-launch.md](references/play-store-launch.md) |
 | Secrets, scanners, backup rules, Firestore rules, privacy texts | [references/security-and-privacy.md](references/security-and-privacy.md) |
 | Windows and Git Bash pitfalls | [references/windows-git-bash.md](references/windows-git-bash.md) |

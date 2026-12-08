@@ -5,9 +5,13 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
 ### Added
 - `references/planning.md` and `/android:plan`: plan an app before building it (idea, users, competitors, features,
   money, privacy, milestones) and keep the result in `PLAN.md`.
+- `references/policy-and-compliance.md`: Play policies with their dates (target API, developer verification,
+  closed tests, 2027 changes), user data and consent, children, AI content, accessibility, privacy law per country.
 - CI job that builds and tests an app made from the starter with `new_app.py`.
 
 ## [1.5.0] - 2026-12-09
