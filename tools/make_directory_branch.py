@@ -103,8 +103,8 @@ def main():
         with open("README.md", "w", encoding="utf-8", newline="\n") as f:
             f.write(
                 "# claude-android-skill (plugin directory edition)\n\n"
-                "**Teach Claude Code to build, test and ship native Android apps** with Kotlin and Jetpack Compose,"
-                " from an empty\nfolder to a Google Play release, without wiping your phone along the way.\n\n"
+                "**One skill that takes Claude Code through the whole life of a native Android app** (Kotlin, Jetpack"
+                " Compose):\nfrom the first idea to a Google Play release and the revenue after it.\n\n"
                 "This edition holds the skill and its references. The full edition on GitHub adds helper scripts,"
                 " a hook that\nrefuses destructive adb commands on a real phone, and a release-verifier agent:"
                 f" {REPO}\n\n## Install\n\nIn Claude Code, install it from the plugin directory, or the full edition"

@@ -4,13 +4,20 @@
 [![Release](https://img.shields.io/github/v/release/tahacan3/claude-android-skill)](https://github.com/tahacan3/claude-android-skill/releases)
 [![Check](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml/badge.svg)](https://github.com/tahacan3/claude-android-skill/actions/workflows/check.yml)
 
-**Teach Claude Code to build, test and ship native Android apps** with Kotlin and Jetpack Compose, from an empty
-folder to a Google Play release, without wiping your phone along the way.
+**One skill that takes Claude Code through the whole life of a native Android app** (Kotlin, Jetpack Compose):
+from the first idea to a Google Play release and the revenue after it.
 
-It is distilled from building a real app end to end: a habit and health tracker with exact-alarm reminders,
-notification actions, Glance widgets, Google sign-in, offline-first Firestore sync, Play Billing subscriptions, a
-serverless backend for an LLM feature, R8 release builds and Play Store preparation. Most rules come with the bug
-that taught them.
+| Stage | What it gives Claude |
+| --- | --- |
+| Build | A tested starter app, a script that makes it yours, and recipes for common features (search, tabs, photos, reminders, CSV, languages) |
+| Fit | Android rules that hold in release builds and on real devices; accessibility, tablets, dark theme, localization, privacy by design |
+| Comply | Google Play launch checklist, data safety, policies, secrets and backup rules, security scanners |
+| Earn | Play Billing subscriptions, server-side checks, a backend that keeps paid API keys off the phone |
+| Protect | A hook and safe-testing rules that keep destructive adb commands off your phone and your data intact |
+
+It is distilled from shipping a real app end to end, and most rules come with the bug that taught them. The goal is
+for it to cover everything a new Android app needs; areas not covered yet, such as pricing, store listing growth
+and legal texts per country, are the next to grow.
 
 ![Installing the plugin in Claude Code](assets/demo.gif)
 
