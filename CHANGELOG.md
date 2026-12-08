@@ -5,6 +5,8 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-09
+
 ### Added
 - Recipes: `onboarding.md` (welcome flow), `deep-links.md`, `widget.md` (Glance widget), `google-sign-in.md` and
   `hilt-migration.md`. Each was built on an app made from the starter; the notes in each file say what was run on an
