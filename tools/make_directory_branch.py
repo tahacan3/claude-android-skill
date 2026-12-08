@@ -14,6 +14,7 @@ import sys
 import tempfile
 
 REPO = "https://github.com/tahacan3/claude-android-skill"
+DIRECTORY_NAME = "android-field-guide"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP = ["hooks", "agents", "tests", "evals", "tools", ".github", "skills/android/scripts", "CHANGELOG.md"]
 
@@ -97,6 +98,10 @@ def main():
                 " a hook that\nrefuses destructive adb commands on a real phone, and a release-verifier agent:"
                 f" {REPO}\n\n## Install\n\nIn Claude Code, install it from the plugin directory, or the full edition"
                 " with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
+
+        # The directory refuses a plugin named only after a public project ("android").
+        for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+            edit(manifest, ('"name": "android",', f'"name": "{DIRECTORY_NAME}",'))
 
         git("add", "-A", cwd=work)
         git("commit", "-q", "-m", f"Directory edition of {head}", cwd=work)
