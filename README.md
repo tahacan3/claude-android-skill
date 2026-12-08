@@ -166,4 +166,5 @@ Git Bash; macOS and Linux paths are handled but less tested. Issues and pull req
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT License - see [LICENSE](LICENSE). Free to use, modify, and distribute. The only requirement is including the
+license notice.

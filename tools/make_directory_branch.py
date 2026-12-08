@@ -108,7 +108,8 @@ def main():
                 "This edition holds the skill and its references. The full edition on GitHub adds helper scripts,"
                 " a hook that\nrefuses destructive adb commands on a real phone, and a release-verifier agent:"
                 f" {REPO}\n\n## Install\n\nIn Claude Code, install it from the plugin directory, or the full edition"
-                f" with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{build}\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
+                f" with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{build}\n\n{why}\n\n{covers}\n\n## License\n\nMIT License - see [LICENSE](LICENSE). Free to use, modify, and distribute."
+                " The only requirement is including the\nlicense notice.\n")
 
         # The directory refuses a plugin named only after a public project ("android").
         for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
