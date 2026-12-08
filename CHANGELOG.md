@@ -5,6 +5,17 @@ is a minor version, a fix or wording change is a patch.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-09
+
+### Added
+- `templates/starter/`: a complete starter app (Compose, Material 3, type-safe navigation, Room with exported
+  schemas, DataStore settings, light and dark theme, unit, Robolectric and Compose UI tests, R8 in release) that
+  builds, passes its tests and lint, and walks cleanly on an emulator as generated.
+- `scripts/new_app.py`: creates a new app from the starter with your package and name, CI workflow included.
+- `recipes/`: seven feature recipes, each tried on an app made from the starter: search, swipe to delete with undo,
+  bottom navigation, photo picker, daily reminder, CSV export and import, a second language.
+- Commands `/android:new-app` and `/android:add-feature`.
+
 ## [1.4.2] - 2026-12-03
 
 ### Fixed

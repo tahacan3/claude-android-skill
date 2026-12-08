@@ -31,6 +31,24 @@ git clone https://github.com/tahacan3/claude-android-skill ~/.claude/skills/clau
 
 Claude uses it automatically when a task involves an Android app; you can also call the skill by name.
 
+## Build an app with it
+
+It does not only stop mistakes; it gives Claude tested building blocks to start from:
+
+```
+/android:new-app my-notes a list of notes with a title and a short text, and a settings screen
+/android:add-feature search
+```
+
+`/android:new-app` asks for the app's name and package, then creates the project from a starter app that already
+builds, passes its tests and lint, and runs on an emulator: Compose screens with navigation, a Room database, DataStore
+settings, light and dark theme, unit and UI tests, R8 in release and a CI workflow. Claude then reshapes it into
+your app step by step, running the tests after each one.
+
+`/android:add-feature` adds a common feature from a recipe that was tried on an app made from the starter: search,
+swipe to delete with undo, bottom navigation, photo picker, daily reminder, CSV export and import, or a second
+language. Each recipe brings its code, its tests and the steps to check it on an emulator.
+
 ## Why
 
 Things that went wrong without these rules, and that the skill now catches:
@@ -69,6 +87,11 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 
 ## What it covers
 
+- A tested starter app: Compose, navigation, Room, DataStore settings, light and dark theme, unit and UI tests, R8
+  and CI, building and passing lint as generated
+- Feature recipes with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation,
+  photo picker, daily reminder, CSV export and import, a second language
+- Commands: `/android:new-app` starts an app from the starter, `/android:add-feature` adds a recipe to your app
 - Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints
 - Architecture: pure Kotlin rules, one repository, a manual DI container (and when to move to Hilt), Room and tested migrations, DataStore
   settings, shared Flows
@@ -94,6 +117,8 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 ```
 .claude-plugin/              plugin and marketplace manifests
 hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
+commands/new-app.md          /android:new-app: a new app from the starter
+commands/add-feature.md      /android:add-feature: add a recipe to an app
 agents/release-verifier.md   agent that builds, installs and walks a release build on an emulator and reports
 tests/                       hook tests and repository checks (run in CI)
 assets/demo.gif              the animation at the top of this page
@@ -105,7 +130,10 @@ skills/android/
   scripts/ui_drive.py        tap/wait by visible text, screenshots, logcat crash scan
   scripts/app_data.sh        back up / restore a debuggable app's data on an emulator
   scripts/test_report.py     totals for JUnit XML results and lint reports
+  scripts/new_app.py         create a new app from the starter with your package and name
   templates/android-ci.yml   GitHub Actions workflow: unit tests, lint, debug build
+  templates/starter/         complete starter app (Compose, Room, DataStore, tests, R8)
+  recipes/*.md               feature recipes: code, tests and an emulator check
 ```
 
 Requirements for the scripts: bash (Git Bash on Windows), Python 3.8+, the Android SDK (platform-tools, emulator,

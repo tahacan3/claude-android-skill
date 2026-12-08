@@ -46,6 +46,14 @@ Scripts (run with `bash` or `python`; each prints `--help`):
 | `scripts/ui_drive.py` | Taps by visible text, types, scrolls until a text appears, presses keys, takes screenshots, scans logcat for crashes |
 | `scripts/app_data.sh` | Backs up and restores a debuggable app's private data on an emulator |
 | `scripts/test_report.py` | Totals JUnit XML results and Android lint findings |
+| `scripts/new_app.py` | Creates a new app from `templates/starter/` with your package and name, plus CI |
+
+Building blocks:
+
+| What | Where |
+| --- | --- |
+| A complete, tested starter app: Compose, Material 3, navigation, Room, DataStore settings, light and dark theme, unit and UI tests, R8 on | [templates/starter/](templates/starter/) |
+| Feature recipes, each with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation, photo picker, daily reminder, CSV export and import, a second language | [recipes/README.md](recipes/README.md) |
 
 ## Hard rules
 
@@ -77,10 +85,13 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 1. Agree on the scope and write a short spec: screens, data, which features need Android APIs (notifications,
    alarms, widgets, sign-in, billing), who the users are and in which countries (this drives the legal work later).
 2. Fix the **package name** before registering it anywhere (Firebase, Play). It can never change on Play.
-3. Create the project per `project-setup.md`: version catalog, `compileSdk`/`targetSdk` at the current level,
-   `minSdk` 26 is a reasonable floor, R8 on in release from day one, schemas exported for Room.
-4. Lay out the layers per `architecture-and-data.md`: pure Kotlin rules in `domain/`, one `Repository`, a manual
-   container, ViewModels exposing `StateFlow`.
+3. Create the project from the starter: `python scripts/new_app.py <folder> --package <id> --name "<App Name>"`.
+   It already has the version catalog, current `compileSdk`/`targetSdk`, `minSdk` 26, R8 on in release, Room with
+   exported schemas, settings, themes, tests and CI. Build and test it once before changing anything. Without the
+   script, follow `project-setup.md`.
+4. Reshape the starter into the app: rename `Item` to the app's main thing and keep its layers
+   (`architecture-and-data.md`): pure Kotlin rules in `domain/`, one `Repository`, a manual container, ViewModels
+   exposing `StateFlow`.
 5. Build in **vertical slices** (one feature through data, rules, UI and tests), each ending green: unit tests, lint,
    emulator walk-through. Commit per slice when the user asks.
 6. Add risky platform pieces early (exact alarms under Doze, sign-in, billing) so surprises surface before the UI is
@@ -88,7 +99,8 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 
 ### B. Add or change a feature
 
-1. Read the code that the feature touches and the relevant reference file.
+1. Read the code that the feature touches and the relevant reference file. If a recipe in `recipes/` covers the
+   feature, follow it: it lists the code, the tests and the emulator check in order.
 2. Put the logic in plain Kotlin functions with unit tests (time and "today" passed in, never read inside rules).
 3. Wire it to data and UI; update both language files if the app is localized.
 4. Run unit tests and lint (`testing.md`), then walk the feature on an emulator in both themes and, if localized, in

@@ -33,7 +33,8 @@ if not m:
 elif len(m.group(2)) > 1024:
     errors.append(f"SKILL.md description is {len(m.group(2))} characters; keep it under 1024")
 
-docs = ["README.md"] + glob.glob("skills/android/*.md") + glob.glob("skills/android/references/*.md")
+docs = (["README.md"] + glob.glob("skills/android/*.md") + glob.glob("skills/android/references/*.md")
+        + glob.glob("skills/android/recipes/*.md") + glob.glob("commands/*.md"))
 for f in docs:
     text = open(f, encoding="utf-8").read()
     for link in re.findall(r"\]\(([^)#\s]+)\)", text):
@@ -41,7 +42,7 @@ for f in docs:
             errors.append(f"{f}: broken link {link}")
     for name in re.findall(r"`([a-z0-9-]+\.md)`", text):
         if name not in ("SKILL.md", "README.md", "CLAUDE.md") and \
-                not os.path.exists(os.path.join("skills/android/references", name)):
+                not os.path.exists(os.path.join("skills/android/references", name)) and                 not os.path.exists(os.path.join("skills/android/recipes", name)):
             errors.append(f"{f}: mentions missing reference {name}")
 
 # Only files git tracks: ignored output (eval results, builds) may hold local paths and is never published.

@@ -16,7 +16,10 @@ import tempfile
 REPO = "https://github.com/tahacan3/claude-android-skill"
 DIRECTORY_NAME = "android-field-guide"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DROP = ["hooks", "agents", "tests", "evals", "tools", ".github", "skills/android/scripts", "CHANGELOG.md"]
+DROP = ["hooks", "agents", "tests", "evals", "tools", ".github", "skills/android/scripts", "CHANGELOG.md",
+        # the starter's Gradle wrapper is a program; `gradle wrapper` or Android Studio recreates it
+        "skills/android/templates/starter/gradlew", "skills/android/templates/starter/gradlew.bat",
+        "skills/android/templates/starter/gradle/wrapper/gradle-wrapper.jar"]
 
 
 def git(*args, cwd=ROOT):
@@ -71,6 +74,11 @@ def main():
               "then zipalign and sign it with the debug keystore (`release-build-and-r8.md`)."),
              ("with `python scripts/ui_drive.py` (tap by text, screenshot each screen)",
               "(`device-testing.md`: tap by text, screenshot each screen)"),
+             ("3. Create the project from the starter: `python scripts/new_app.py <folder> --package <id> --name"
+              " \"<App Name>\"`.\n   It already has",
+              "3. Create the project from the starter: copy `templates/starter/`, rename the package folders and"
+              " `com.example.starter`,\n   `Starter` and `StarterApp`, set `app_name`, and run `gradle wrapper"
+              " --gradle-version 9.9.3` once (or open it in\n   Android Studio). It already has"),
              ("`python scripts/ui_drive.py --serial emulator-5554 crashes --package <package>` must report zero lines.",
               "`adb -s emulator-5554 logcat -d` must show no `FATAL EXCEPTION` for the app."),
              )
@@ -89,6 +97,9 @@ def main():
         why = re.search(r"## Why\n.*?(?=\n## )", readme, re.S).group(0)
         covers = re.search(r"## What it covers\n.*?(?=\n## )", readme, re.S).group(0)
         covers = "\n".join(l for l in covers.splitlines() if "release-verifier" not in l)
+        build = re.search(r"## Build an app with it\n.*?(?=\n## )", readme, re.S).group(0)
+        # Commands are named after the plugin, which is renamed in this edition.
+        build, covers = (t.replace("/android:", f"/{DIRECTORY_NAME}:") for t in (build, covers))
         with open("README.md", "w", encoding="utf-8", newline="\n") as f:
             f.write(
                 "# claude-android-skill (plugin directory edition)\n\n"
@@ -97,7 +108,7 @@ def main():
                 "This edition holds the skill and its references. The full edition on GitHub adds helper scripts,"
                 " a hook that\nrefuses destructive adb commands on a real phone, and a release-verifier agent:"
                 f" {REPO}\n\n## Install\n\nIn Claude Code, install it from the plugin directory, or the full edition"
-                " with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
+                f" with:\n\n```\n/plugin install android --marketplace tahacan3/claude-android-skill\n```\n\n{build}\n\n{why}\n\n{covers}\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n")
 
         # The directory refuses a plugin named only after a public project ("android").
         for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
