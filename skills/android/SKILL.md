@@ -23,6 +23,7 @@ releases before pinning.
 | New project, Gradle, version catalog, build types, local secrets | [references/project-setup.md](references/project-setup.md) |
 | Layers, manual DI or Hilt, Room, migrations, DataStore settings, Flows, coroutines | [references/architecture-and-data.md](references/architecture-and-data.md) |
 | HTTP APIs: Retrofit or Ktor, OkHttp, errors, offline first, auth headers, MockWebServer | [references/networking.md](references/networking.md) |
+| Look of the app: color, type, shape, spacing, icon, screen states, store graphics, design review | [references/design.md](references/design.md) |
 | Compose screens, navigation, strings, plurals, locales, themes, tablets and foldables, accessibility, motion | [references/compose-ui.md](references/compose-ui.md) |
 | Camera, location, media and other runtime permissions; avoiding them | [references/permissions.md](references/permissions.md) |
 | Notifications, exact alarms, receivers, boot, WorkManager, FCM | [references/notifications-and-alarms.md](references/notifications-and-alarms.md) |
@@ -56,7 +57,7 @@ Building blocks:
 | What | Where |
 | --- | --- |
 | A complete, tested starter app: Compose, Material 3, navigation, Room, DataStore settings, light and dark theme, unit and UI tests, R8 on | [templates/starter/](templates/starter/) |
-| Feature recipes, each with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation, photo picker, daily reminder, CSV export and import, a second language | [recipes/README.md](recipes/README.md) |
+| Feature recipes, each with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation, photo picker, daily reminder, CSV export and import, a second language, welcome screens, deep links, home screen widget, Google sign-in, Hilt migration | [recipes/README.md](recipes/README.md) |
 
 ## Hard rules
 
@@ -85,7 +86,7 @@ do not look for a way around it: use the emulator, or tell the user what they wo
 
 ### A. Start a new app
 
-1. Plan first (`planning.md`; the user can call `/android:plan`): agree on the scope and write a short spec: screens, data, which features need Android APIs (notifications,
+1. Plan first (`planning.md`; the user can call `/android:plan`; the look comes from `design.md` or `/android:design`): agree on the scope and write a short spec: screens, data, which features need Android APIs (notifications,
    alarms, widgets, sign-in, billing), who the users are and in which countries (this drives the legal work later).
 2. Fix the **package name** before registering it anywhere (Firebase, Play). It can never change on Play.
 3. Create the project from the starter: `python scripts/new_app.py <folder> --package <id> --name "<App Name>"`.

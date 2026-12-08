@@ -6,6 +6,11 @@ is a minor version, a fix or wording change is a patch.
 ## [Unreleased]
 
 ### Added
+- Recipes: `onboarding.md` (welcome flow), `deep-links.md`, `widget.md` (Glance widget), `google-sign-in.md` and
+  `hilt-migration.md`. Each was built on an app made from the starter; the notes in each file say what was run on an
+  emulator and what was not (Google sign-in was not completed end to end, web links need a real domain).
+- `references/design.md` and `/android:design`: decide color, type, shape, spacing and icon once, design the five
+  states of every screen, store graphics, and a checklist to review screens on the emulator.
 - `references/monetization-and-growth.md`: business models, Play's 2026 fee structure, taxes and payouts, store
   listing, listing experiments, ratings and retention.
 

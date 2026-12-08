@@ -9,15 +9,14 @@ from the first idea to a Google Play release and the revenue after it.
 
 | Stage | What it gives Claude |
 | --- | --- |
-| Build | A tested starter app, a script that makes it yours, and recipes for common features (search, tabs, photos, reminders, CSV, languages) |
-| Fit | Android rules that hold in release builds and on real devices; accessibility, tablets, dark theme, localization, privacy by design |
+| Build | A tested starter app, a script that makes it yours, and recipes for common features (search, tabs, photos, reminders, CSV, languages, onboarding, deep links, widget, sign-in, Hilt) |
+| Fit | Android rules that hold in release builds and on real devices; design decisions, accessibility, tablets, dark theme, localization, privacy by design |
 | Comply | Play policies with their dates, developer verification, user data and children's rules, privacy law per country, launch checklist, security scanners |
 | Earn | Choosing a business model, Play fees and taxes, store listing and A/B tests, Play Billing, a backend that keeps paid API keys off the phone |
 | Protect | A hook and safe-testing rules that keep destructive adb commands off your phone and your data intact |
 
 It is distilled from shipping a real app end to end, and most rules come with the bug that taught them. The goal is
-for it to cover everything a new Android app needs; areas not covered yet, such as design guidance and more
-feature recipes, are the next to grow.
+for it to cover everything a new Android app needs; more feature recipes are added as they are tested.
 
 ![Installing the plugin in Claude Code](assets/demo.gif)
 
@@ -98,9 +97,11 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 - A tested starter app: Compose, navigation, Room, DataStore settings, light and dark theme, unit and UI tests, R8
   and CI, building and passing lint as generated
 - Feature recipes with code, tests and an emulator check: search, swipe to delete with undo, bottom navigation,
-  photo picker, daily reminder, CSV export and import, a second language
+  photo picker, daily reminder, CSV export and import, a second language, welcome screens, deep links, a home screen
+  widget, Google sign-in, moving to Hilt
 - Planning before code: idea, users, competitors, features, money, privacy and milestones in a one-page `PLAN.md`
-- Commands: `/android:plan` plans an app, `/android:new-app` starts it from the starter, `/android:add-feature` adds a recipe
+- Design: one set of decisions for color, type, shape, spacing and icon, the five states of every screen, store graphics, and a checklist to review screens
+- Commands: `/android:plan` plans an app, `/android:design` picks its look, `/android:new-app` starts it from the starter, `/android:add-feature` adds a recipe
 - Project setup: Gradle Kotlin DSL, version catalog, build types, local configuration, dependency constraints
 - Architecture: pure Kotlin rules, one repository, a manual DI container (and when to move to Hilt), Room and tested migrations, DataStore
   settings, shared Flows
@@ -129,6 +130,7 @@ Without the plugin, answers suggested `adb uninstall` on the user's phone to fix
 .claude-plugin/              plugin and marketplace manifests
 hooks/adb_guard.py           PreToolUse hook that keeps destructive adb and Gradle commands off real phones
 commands/plan.md             /android:plan: plan an app and write PLAN.md
+commands/design.md           /android:design: choose the look and apply it to the starter theme
 commands/new-app.md          /android:new-app: a new app from the starter
 commands/add-feature.md      /android:add-feature: add a recipe to an app
 agents/release-verifier.md   agent that builds, installs and walks a release build on an emulator and reports

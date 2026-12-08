@@ -38,6 +38,8 @@ val Context.container get() = (applicationContext as MyApp).container
 The manual container stops paying off when the graph grows: many ViewModels with constructor parameters (each needs
 a hand-written factory), several feature modules, or a team that already knows Hilt. Signs it is time: factories
 copied between screens, tests that build half the container by hand, objects created twice by accident.
+A tested step-by-step conversion of the starter, including a build fix needed with Kotlin 2.5, is in
+[../recipes/hilt-migration.md](../recipes/hilt-migration.md).
 
 ```kotlin
 @HiltAndroidApp class MyApp : Application()
