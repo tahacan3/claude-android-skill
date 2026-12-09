@@ -71,6 +71,12 @@ settings screen's `navigationIcon` and its gear button on the list).
   bar; if a screen shows a double gap at the bottom, give its `Scaffold`
   `contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)`.
 - Labels must fit at 320 dp with the largest font: keep them to one short word.
+- Hiding the bar during a full-screen task (a running timer, a recording): keep the state that decides it in a
+  ViewModel scoped to the activity (`viewModel(factory = ...)` called in the host, passed down to the screen), not one
+  created inside the screen's back stack entry, or the host and the screen see two different ViewModels.
+- Hand-built `NavigationBar` in an outer `Scaffold`: give the outer one
+  `contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Bottom)` and let each screen's own `Scaffold`
+  handle the status bar. With the default insets the status bar is counted twice and every title sits too low.
 
 ## Check on the emulator
 

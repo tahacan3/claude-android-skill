@@ -88,6 +88,12 @@ sure?").
   launcher masks the edges. One simple shape, high contrast, no text, no tiny details. The starter has background
   color, foreground vector and a monochrome layer (themed icons on Android 13+): replace all three, keep the
   monochrome one as a single-color silhouette.
+  monochrome one as a single-color silhouette.
+- Icon from a generated picture: cut the background out first, scale the subject to about 65% of the 432 px
+  canvas (108 dp at 4x), save it as `drawable-nodpi/ic_launcher_foreground.webp`, point `<foreground>` at it and
+  delete the placeholder vector. Make the monochrome layer from the same picture with alpha =
+  `alpha * clip(1.3 - luminance, 0.25, 1)` (dark details stay solid, light areas turn see-through) and save it
+  losslessly. Preview both on the background color inside a circle mask before building.
 - Splash: the system splash (`androidx.core:core-splashscreen`) shows the icon on a color; keep it that way instead of
   building a custom splash screen that delays the first screen.
 - Play Store: icon 512 x 512 px PNG, feature graphic 1024 x 500 px, phone screenshots (2 to 8, sides between 320 and
@@ -116,4 +122,13 @@ adding polish.
 - Colors and shapes: `ui/theme/Theme.kt` (both schemes) and `res/values/colors.xml` (icon background).
 - Type: pass your own `Typography` in `StarterTheme`; the default is Material's.
 - Icon: `res/drawable/ic_launcher_foreground.xml` and `res/mipmap-anydpi/ic_launcher.xml`.
+- Rebranding checklist, all of it: both schemes in `Theme.kt`; `window_background` in `res/values/themes.xml`
+  and `res/values-night/themes.xml` (the first frame before Compose draws, still the starter's color if forgotten);
+  `ic_launcher_background` in `colors.xml`; the icon files. A seed color is rarely a good button color: white text on
+  a light green like `#6FAE5B` is only 2.7:1, so use a deeper tone of the same hue for `primary` (about 5:1) and keep
+  the seed for art and containers.
+- A bundled variable font (one `.ttf` with a weight axis) needs one `Font` per weight:
+  `Font(R.font.nunito, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)))`
+  (`@OptIn(ExperimentalTextApi::class)` on older Compose), collected in one `FontFamily` and copied into every style
+  of `Typography().copy(...)`.
 - App name and user-facing text: `res/values/strings.xml` (and one folder per language).

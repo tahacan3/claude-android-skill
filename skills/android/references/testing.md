@@ -96,6 +96,13 @@ class EditItemScreenTest {
   a `withTimeout` can fire before real work finishes. Use `runBlocking` with a real timeout for those tests.
 - A `shareIn`/`stateIn` started in a scope you create must be cancelled at the end (`try { ... } finally {
   scope.cancel() }`), or the test leaks a running collector.
+- A ViewModel that runs a ticker (`while (isActive) { delay(250); tick() }`, a countdown, a poll) never lets
+  `runTest` go idle: `runTest` keeps advancing virtual time until nothing is scheduled, so a test that leaves the
+  loop running hangs forever and the Gradle test executor stays alive. End the loop inside the test (finish or give up
+  the session) before the last line, and cap a run with `timeout 200 ./gradlew ...`. If a run hangs, kill the leftover
+  `Gradle Test Executor` java process before the next one.
+- Drive "time passes" with a pinned clock you advance by hand (`clock += 11_000`) plus `advanceTimeBy(500)` and
+  `runCurrent()`; do not wait for real time.
 - To test a shared flow, collect it from two coroutines, write, and assert both see the new value with
   `first { predicate }` inside `withTimeout`.
 

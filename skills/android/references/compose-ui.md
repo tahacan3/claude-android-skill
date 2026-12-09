@@ -69,6 +69,11 @@ phone-only portrait layout will be stretched across a tablet anyway. Design for 
   `Modifier.widthIn(max = 640.dp)` instead of stretching.
 - Do not lock orientation (`screenOrientation`) in the manifest: it is ignored on large screens for new target SDKs
   and breaks foldables. Handle configuration changes by keeping state in ViewModels and `rememberSaveable`.
+- "Did the user leave the app?" (a focus timer, a quiz, a lock screen): `ON_STOP` fires for both switching to another
+  app and locking the phone. Tell them apart in `ON_STOP` with `PowerManager.isInteractive`: false means the screen
+  went off, true means the user went elsewhere. Check on the emulator: `adb shell input keyevent KEYCODE_SLEEP`
+  keeps the session, `KEYCODE_HOME` plus waiting does not. Keep the screen on while the session runs with
+  `view.keepScreenOn = true` in a `SideEffect`.
 - Foldables: avoid putting a button or text across the hinge in a half-opened (tabletop) posture; `WindowInfoTracker`
   reports the fold's position.
 - Keyboard and mouse users on tablets and Chromebooks: every action reachable by Tab and Enter, visible focus, and

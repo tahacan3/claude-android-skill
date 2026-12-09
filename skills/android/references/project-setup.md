@@ -145,3 +145,12 @@ Keystores (`*.jks`, `*.keystore`) and any `.env` / `.dev.vars` file belong outsi
   JDKs of other versions cause confusing errors.
 - `scripts/find_sdk.sh` prints the SDK, `adb`, build-tools and JDK it finds.
 - Run Gradle with `-q` and filter the output; read the full log only when something fails.
+
+## Removing the sample Items feature
+
+The starter's example feature is a template, not something to keep. Delete in one pass: `domain/Item.kt`,
+`data/ItemDao.kt`, `ItemEntity.kt`, `ItemRepository.kt`, the `ui/items/` folder, their tests, and
+`app/schemas/.../AppDatabase/1.json`; then replace the `entities` list and the DAO accessor in `AppDatabase`, the
+repository in `AppContainer`, the routes in `AppNavHost` and the `items_*`/`edit_*` strings in every language. The
+database stays at version 1 while the app is unreleased; the schema file regenerates on the next build. Nothing
+compiles until all of those are done, so do the removal in one go and build once.
