@@ -91,12 +91,26 @@ Single files work too: `"$ADB" -s <serial> exec-out run-as <package> cat databas
 data, pull the database, edit it with `sqlite3` or Python, push it back the same way, and delete `-wal` / `-shm`
 files before reopening. On an emulator with several Android users, add `--user <id>` to `run-as`.
 
+Rotate to landscape: `settings put system accelerometer_rotation 0` first, then `settings put system user_rotation 1`
+(back: `user_rotation 0` and `accelerometer_rotation 1`). Without turning auto-rotate off first, `user_rotation` is
+ignored. A screenshot of a rotated screen is 2400x1080 (or similar), so check the size before resizing it.
+
+`screencap` takes about 0.4 s a frame, so an animation shorter than that (a 0.3 s fade, a spring) is over before the
+first frame; you only see the end state. To check one, record with `screenrecord`, or compare the state before and
+after. ffmpeg may not be installed on Windows; a contact sheet of frames made with Pillow works instead.
+
 ## Dates and time-dependent features
 
 On an **accountless** emulator: turn on airplane mode (so nothing syncs and network time does not fight back), then
 `"$ADB" -s <serial> shell cmd alarm set-time <epoch-ms>`. Step day by day to test streaks, weekly summaries or
 "after N days" notifications. Changing the time triggers `TIME_SET`, so alarms are rescheduled, which is itself worth
 testing. Never do this on a device with a synced account or on the user's phone.
+
+Time cannot be sped up on an emulator with a Google Play image and a signed-in account: the shell is not root and
+`cmd alarm set-time` is refused. A feature that depends on elapsed time (a 25-minute timer) is then tested by waiting.
+Use the shortest setting the app allows (10 minutes), start a background capture loop with timestamps at the moments
+that matter, and do other work while it runs. A debug-only time multiplier in the app is the alternative, but it puts
+test code in the app.
 
 ## The user's phone
 

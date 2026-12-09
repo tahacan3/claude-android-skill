@@ -67,6 +67,17 @@ phone-only portrait layout will be stretched across a tablet anyway. Design for 
   `ListDetailPaneScaffold` shows one or two panes and handles back between them.
 - Cap reading width: a text column or a form wider than about 600-700 dp is hard to read. Center it with
   `Modifier.widthIn(max = 640.dp)` instead of stretching.
+- A phone in landscape has width to spare and almost no height, so a bottom bar and stacked cards leave a sliver of
+  content. When `maxWidth > maxHeight` (`BoxWithConstraints`), stand the navigation bar up on the left edge (the same
+  pill, vertical, with the selected pill sliding along the other axis) and split a screen into two columns: the
+  picture or summary on one side, the cards on the other. Give the screens the side bar's width through a
+  `CompositionLocal` (like the bottom space) so content stays clear of it while the scenery runs under it.
+- Put system-bar insets (`navigationBarsPadding()`) **inside** a scrolling column, after `verticalScroll`, not on the
+  container around it. On the container they clip the content in a hard line above the gesture bar; inside the
+  column the content scrolls under the bar and ends with the padding.
+- A dialog taller than a landscape screen cuts off its buttons: wrap its content in `verticalScroll`.
+- Layout that changes height when state changes (a session starts, a result appears) makes centered content jump.
+  `Modifier.animateContentSize()` on the parts that change height moves it smoothly.
 - Do not lock orientation (`screenOrientation`) in the manifest: it is ignored on large screens for new target SDKs
   and breaks foldables. Handle configuration changes by keeping state in ViewModels and `rememberSaveable`.
 - "Did the user leave the app?" (a focus timer, a quiz, a lock screen): `ON_STOP` fires for both switching to another

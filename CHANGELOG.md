@@ -6,9 +6,13 @@ is a minor version, a fix or wording change is a patch.
 ## [Unreleased]
 
 ### Added
-- Lessons from building a real app (Focus Owl) on the starter: ticker loops hang `runTest`; telling a screen lock from
+- Lessons from building a real app on the starter: ticker loops hang `runTest`; telling a screen lock from
   leaving the app; hiding the bottom bar with an activity-scoped ViewModel; the full rebranding checklist; icon from a
   generated picture; bundled variable fonts; removing the sample Items feature.
+- Landscape and emulator lessons: side navigation bar and two-column screens on a wide window,
+  system-bar insets inside the scrolling column, scrolling dialogs, `animateContentSize` against layout jumps; rotating
+  the emulator (auto-rotate off first), why `screencap` misses short animations, and testing time-based features
+  when the clock cannot be changed.
 
 ## [1.7.0] - 2026-12-09
 
