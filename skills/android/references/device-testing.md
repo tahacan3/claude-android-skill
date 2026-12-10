@@ -21,6 +21,7 @@ destructive tests, and use a signed-in one only for sync tests.
 
 ```bash
 "$ADB" -s <serial> install -r app.apk              # keeps data; fails on signature mismatch (never uninstall to "fix" it)
+"$ADB" -s <serial> install -r --user 0 app.apk     # phones with a second user (Samsung Secure Folder, work profile): main user only
 "$ADB" -s <serial> shell pm list packages <package>
 "$ADB" -s <serial> shell am start -W -n <package>/<activity>     # TotalTime in ms
 "$ADB" -s <serial> shell monkey -p <package> -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1   # launch without knowing the activity

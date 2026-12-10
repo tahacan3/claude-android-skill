@@ -24,6 +24,10 @@ verification, user data, children, privacy law) see `policy-and-compliance.md`.
 - Target API level meets the current requirement.
 - App bundle (`.aab`) signed with the upload key; Play App Signing on.
 - After the first upload: app signing key fingerprints into Firebase and `assetlinks.json` (`release-build-and-r8.md`).
+  With Google sign-in on Credential Manager and no Firebase, add a third Android OAuth client (package + app signing
+  SHA-1) in Google Cloud. The key only exists after the first upload, so upload to internal testing first, add it,
+  and sign in from a Play install before going to production. A sideloaded build signed with the upload key works
+  and hides the problem.
 - In-app products and subscriptions created, base plans and offers active, license testers added.
 
 ## Declarations in Play Console

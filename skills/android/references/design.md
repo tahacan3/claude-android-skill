@@ -102,6 +102,27 @@ sure?").
   words per image, and the same visual style across all of them. Details in
   [monetization-and-growth.md](monetization-and-growth.md).
 
+## 6a. Building screens from generated art
+
+When the look comes from a generated mockup (frames, signs, buttons, medals drawn as pictures), the mockup is the
+spec. Place its pieces; do not redraw them with shapes in code, because users see the difference at once.
+
+- Ask the image tool for the pieces, with the mockup attached as reference: each frame or sign as one piece together
+  with its vines, leaves and trim (never split decorations from the board they grow on), no text inside, plain middle
+  strips on every edge, straight-on view, wide gaps between pieces, on a flat magenta (`#FF00FF`) background.
+- Ask for the night version the same way, also on magenta. Dark or navy backgrounds leave halos that show on a dark
+  theme. Every piece needs its own day and night file; one leftover day piece on the night screen is noticed.
+- Cut with a color-distance key from magenta, then pull the threshold tighter for dark pieces and check the edges on
+  the darkest background the app uses.
+- Stretch a board by its plain strips only: keep the four corners at their real aspect and repeat or stretch the
+  middle strip (a nine-slice). Scale to the width for cards, to the height for bars and headers, so vines never get
+  cut off mid-leaf.
+- Measure content insets from the art itself (the inner groove of a progress plank, the cream area of a card) and
+  place content in that rectangle; the fill of a progress bar stays inside the groove and its knob sits at the
+  fill's end.
+- Long numbers: shorten from 10,000 up with a localized string (`%dK` in English, `%dB` in Turkish) so pills and
+  medal columns never grow past the art.
+
 ## 7. Check it on a screen
 
 Screens are judged by eye, so look at them. On the emulator:

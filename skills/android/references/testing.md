@@ -122,7 +122,12 @@ python scripts/test_report.py app/build/test-results/testDebugUnitTest app/build
 
 Gradle's console output is truncated and noisy; the XML files are the truth. Report counts ("464 tests, 0 failures,
 0 lint errors, 63 warnings") and look at new lint warnings by id, not just errors. Lint rules that caught real bugs:
-flows rebuilt on every composition, values not updating after a language change, missing plurals.
+flows rebuilt on every composition, values not updating after a language change, missing plurals, and `NewApi`:
+`LocalDate.ofInstant` needs API 34 and crashed the app on Android 8 to 13 (use `instant.atZone(zone).toLocalDate()`).
+An emulator on the newest Android never shows that crash, so run lint before every release build.
+
+To check that big values fit, put fixed large numbers (a six-digit score, a 365-day streak) into the screen for one
+build, capture it, then restore the file and grep that the test values are gone before building again.
 
 ## Migration tests without MigrationTestHelper
 

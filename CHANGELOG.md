@@ -13,6 +13,9 @@ is a minor version, a fix or wording change is a patch.
   system-bar insets inside the scrolling column, scrolling dialogs, `animateContentSize` against layout jumps; rotating
   the emulator (auto-rotate off first), why `screencap` misses short animations, and testing time-based features
   when the clock cannot be changed.
+- Building screens from generated art: asking for whole pieces on magenta, night versions, nine-slice boards,
+  insets measured from the art, shortened long numbers; `NewApi` lint catching an API 34 date call; checking large
+  values with a temporary build; `install -r --user 0` on phones with a second user.
 
 ## [1.7.0] - 2026-12-09
 
