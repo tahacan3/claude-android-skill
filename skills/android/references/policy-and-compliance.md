@@ -103,6 +103,11 @@ answer these and keep the answers in the project:
    registry, VERBIS, with its own thresholds; the EU GDPR requires a representative in the EU for some non-EU
    developers.) Ask a lawyer; do not guess the thresholds.
 6. What does the privacy policy need to say in that language?
+7. Does the law require a separate privacy notice shown at or before sign-up (not only a policy page)? An app with
+   optional accounts and servers abroad usually needs one: who collects, what, why, the legal basis, where it is
+   sent, how long it is kept, and the user's rights. Put it on the web page and link it from the account screen.
+   If the policy exists in two languages, give each language its own URL and link the one that matches the store
+   listing's language.
 
 The less data the app collects, the shorter every one of these answers. "Stored only on the phone, nothing sent"
 is the easiest position to defend; design for it when the features allow.

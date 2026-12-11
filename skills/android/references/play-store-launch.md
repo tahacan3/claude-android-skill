@@ -16,13 +16,17 @@ verification, user data, children, privacy law) see `policy-and-compliance.md`.
   item on the list.
 - Identity verification, phone verification and device verification happen in Play Console.
 - **Trader status** (EU Digital Services Act): declaring yourself a trader shows your legal name, address, phone and
-  email on the store page. Use a business address, not a home address, if you sell.
+  email on the store page. Use a business address, not a home address, if you sell. Trader status is not a free
+  choice: if you are registered as a business or sell for money, you are one. A trader's phone number may need to be
+  public, with a deadline set by Play; put the date in the project notes.
 
 ## App setup
 
 - Package name is final.
 - Target API level meets the current requirement.
-- App bundle (`.aab`) signed with the upload key; Play App Signing on.
+- App bundle (`.aab`) signed with the upload key; Play App Signing on. Keep the upload keystore and its password
+  outside the repository and **back both up in two places before the first upload**. Play can reset a lost upload
+  key through support, but it takes days and blocks every update meanwhile.
 - After the first upload: app signing key fingerprints into Firebase and `assetlinks.json` (`release-build-and-r8.md`).
   With Google sign-in on Credential Manager and no Firebase, add a third Android OAuth client (package + app signing
   SHA-1) in Google Cloud. The key only exists after the first upload, so upload to internal testing first, add it,
