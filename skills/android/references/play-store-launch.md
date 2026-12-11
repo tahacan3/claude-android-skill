@@ -53,6 +53,30 @@ verification, user data, children, privacy law) see `policy-and-compliance.md`.
 - If the app tracks health or wellness data without being a medical device, say so in the description ("not a
   medical device; does not diagnose or treat") and in the app's About screen.
 - Subscription wording in the listing must match the app.
+- **Screenshot size**: phone and tablet screenshots must be 16:9 or 9:16 (each side 320 to 3,840 px, long side at
+  most twice the short one). A 1:2 frame, which many modern phones capture, is rejected. Crop or pad before upload.
+  Foldable screenshots are optional.
+- **AI-made assets**: when saving the listing, Play asks whether any asset (icon, feature graphic, screenshots) was
+  created or edited with AI, and has you tick each one. Answer truthfully; art from an image generator counts.
+- The listing is only a **draft** until the whole app is sent for review: the page looks empty (no icon, no
+  screenshots, name "package (unreviewed)") even for testers installing from Play. This is expected, not a bug.
+
+## Testing tracks and the first review
+
+- The **internal test** list is an e-mail list created in Play Console. Lists belong to the developer account and
+  can be reused by internal and closed tracks; adding an address to the list changes every track that uses it.
+  Testers open the track's opt-in link with the same Google account that is on the list.
+- A **closed test** release cannot be saved until the default store listing has been saved to the end (full
+  description present, AI-asset question answered). Create it from the library bundle you already uploaded; pick
+  countries and a tester list. Nothing leaves the account until you press "send for review" on the Publishing
+  overview page; the dialog "go to publishing overview?" after each save can be dismissed.
+- Sending changes for review is **one batch** (listing, declarations, track). Play runs quick automatic checks
+  first (up to about 14 minutes), then the review (Play says up to 7 days). Ask the owner before sending.
+- The 12-tester rule counts testers who are opted in at the same time for 14 days in a row, not 14 days per person.
+  Collect 15 to 20 addresses (Android phone, Google account) because some people never join or leave. Do not buy
+  testers; testers who never open the app can make the production application fail.
+- Install once from the Play opt-in link with a real account to check Google sign-in against the app signing key
+  (see App setup above).
 
 ## In the app before release
 
